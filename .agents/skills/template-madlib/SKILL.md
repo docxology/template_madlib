@@ -23,15 +23,9 @@ publication mirror, so the project root is the repository root.
 
 ## Quick Reference
 
-```bash
-# From this repository root (standalone mirror)
-uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90
-```
-
-Stage commands (`scripts/pipeline/stage_02_analysis.py` through
-`stage_05_copy.py --project templates/template_madlib`) require the
-`infrastructure` package from the `docxology/template` monorepo checkout; the
-`scripts/*` wrappers in this mirror import it and do not run standalone.
+Follow the [pinned runner setup](../../../docs/manuscript/README.md#render-and-validate-this-checkout).
+Run the locked coverage gate from the registered project checkout. Run Stages
+02–05 from the pinned Template root for `working/template_madlib`.
 
 ## Pitfalls
 
@@ -40,8 +34,9 @@ Stage commands (`scripts/pipeline/stage_02_analysis.py` through
 - **No mocks.** All tests must use real data, real files, and real computation.
 - **Outputs are disposable.** Never hand-edit `output/` — regenerate from
   source and config.
-- **Run from the repo root.** Commands assume the template monorepo root
-  as working directory unless the child `AGENTS.md` states otherwise.
+- **Check the working directory.** Tests start in the registered project so
+  hydration can find the pinned package. Shared stages start in the pinned
+  Template root and select that project.
 
 ## Cross-refs
 

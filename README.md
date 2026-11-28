@@ -17,6 +17,9 @@ Use this template when you need **configuration-driven manuscript generation wit
 
 ## Publication and rendering
 
+Read the [illustrated HTML manuscript](https://docxology.github.io/template_madlib/).
+The Netlify snapshot currently omits the manuscript figures.
+
 The publishing metadata and per-platform status below are **compiled from
 `docs/manuscript/config.yaml`** by `infrastructure.publishing.status_report` — do not
 hand-edit between the markers; update the config and regenerate (see the legend).
