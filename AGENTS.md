@@ -29,15 +29,14 @@ Decision memory and verifier hardening follow the monorepo rule `docs/rules/memo
 
 ## Verification
 
-```bash
-uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90
-```
+Follow the [pinned runner setup](docs/manuscript/README.md#render-and-validate-this-checkout).
+Run the full test suite from its registered working checkout so the hydration
+subprocess can import Template's `infrastructure` package. The documented test
+command enforces the 90% coverage gate.
 
-The Stage 02-05 commands (`scripts/pipeline/stage_02_analysis.py --project
-templates/template_madlib` and siblings) require the `infrastructure` package,
-which this standalone mirror does not ship; run them from a `docxology/template`
-checkout. A clean validation run there should report figure registry, evidence
-registry, design overlays, and artifact manifest as passed.
+Run Stages 02–05 from the pinned Template root for `working/template_madlib`.
+A clean validation run reports the figure registry, evidence registry, design
+overlays, and artifact manifest as passed.
 
 ## Agent skill
 
