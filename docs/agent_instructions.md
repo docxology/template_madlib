@@ -14,11 +14,8 @@
 
 ## Workflow
 
-Run commands from this repository root. Stage commands use the monorepo form
-(`scripts/pipeline/stage_02_analysis.py --project templates/template_madlib`):
-those scripts import `infrastructure.*`, which this standalone mirror does not
-ship, so they run from a `docxology/template` checkout.
+Register this checkout with the [pinned Template runner](manuscript/README.md#render-and-validate-this-checkout).
 
 1. Edit lexicon or section structure in `docs/manuscript/config.yaml`.
-2. Regenerate artifacts and the hydrated manuscript through Stage 02 in the monorepo checkout.
-3. Verify here: `uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90`.
+2. Run Stage 02 from the pinned Template root with `--project working/template_madlib`.
+3. Run the documented coverage gate from the registered project checkout.
