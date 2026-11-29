@@ -1,5 +1,6 @@
 # Madlib documentation
 
+- [Read the illustrated HTML manuscript](https://docxology.github.io/template_madlib/).
 - [Quick start](quickstart.md) installs the locked environment and shows
   how to inspect the token generator.
 - [Architecture](architecture.md) describes the configuration, local
