@@ -74,9 +74,12 @@ def test_markdown_tables_include_live_plan(tmp_path: Path) -> None:
     section_table = build_section_plan_table(config, plan)
     inventory_table = build_token_inventory_table(plan)
 
-    assert "| discussion | Discussion: Accountability Boundaries for Generated Prose | False | 0 |" in section_table
+    table, narratives = section_table.split("\n\n**Narrative moves**\n\n", 1)
+    assert "| discussion | Discussion: Accountability Boundaries for Generated Prose | False | 0 |" in table
+    assert "load config, expand slots" not in table
+    assert "**methods** — load config, expand slots" in narratives.split("\n\n")
     assert "`FIRST_ADJECTIVE`" in inventory_table
-    assert "madlib.lexicon.adjectives" in inventory_table
+    assert re.search(r"`manuscript/config.yaml#madlib.lexicon.adjectives`\\\[[0-9]+\\\]", inventory_table)
 
     field_inventory = configured_field_inventory(config, plan)
     field_counts = configured_field_counts(config, field_inventory)
