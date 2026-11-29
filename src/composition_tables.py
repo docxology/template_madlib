@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 
 from .composition_helpers import _comma_join
@@ -7,20 +8,25 @@ from .config import MadlibConfig, SECTION_KEYS
 from .tokens import TokenPlan
 
 
+_INDEXED_SOURCE_KEY = re.compile(r"(.+)\[([0-9]+)\]")
+
+
 def build_section_plan_table(config: MadlibConfig, token_plan: TokenPlan) -> str:
-    """Build section plan table."""
+    """Build a compact section table followed by the full narrative moves."""
     rows = [
-        "| Section | Render title | Enabled | Token choices | Narrative moves |",
-        "| --- | --- | ---: | ---: | --- |",
+        "| Section | Render title | Enabled | Token choices |",
+        "|---------|-------------------------|------:|--------:|",
     ]
+    narratives = []
     counts = token_plan.section_counts
     for section in SECTION_KEYS:
         rows.append(
             f"| {section} | {config.section_titles[section]} | "
-            f"{str(config.section_conditions.get(section, True))} | {counts.get(section, 0)} | "
-            f"{_comma_join(config.narrative_moves[section])} |"
+            f"{str(config.section_conditions.get(section, True))} | {counts.get(section, 0)} |"
         )
-    return "\n".join(rows)
+        narratives.append(f"**{section}** — {_comma_join(config.narrative_moves[section])}")
+    # Archive slides can continue across paragraphs, but cannot split a tall table row.
+    return "\n".join(rows) + "\n\n**Narrative moves**\n\n" + "\n\n".join(narratives)
 
 
 def build_section_title_table(config: MadlibConfig) -> str:
@@ -33,11 +39,20 @@ def build_section_title_table(config: MadlibConfig) -> str:
 
 def build_token_inventory_table(token_plan: TokenPlan) -> str:
     """Build token inventory table."""
-    rows = ["| Variable | Category | Value | Section | Source |", "| --- | --- | --- | --- | --- |"]
+    rows = [
+        "| Variable | Category | Value | Section | Source |",
+        "|-----------|-------|--------|--------|----------------|",
+    ]
     for choice in token_plan.choices:
+        if indexed := _INDEXED_SOURCE_KEY.fullmatch(choice.source_key):
+            path, index = indexed.groups()
+            # Pandoc's braced brackets prevent TeX wrapping inside a single code span.
+            reference = rf"`{path}`\[{index}\]"
+        else:
+            reference = f"`{choice.source_key}`"
         rows.append(
             f"| `{choice.variable_name}` | {choice.category} | {choice.value} | "
-            f"{choice.section} | `{choice.source_key}` |"
+            f"{choice.section} | {reference} |"
         )
     return "\n".join(rows)
 
