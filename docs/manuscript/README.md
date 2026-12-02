@@ -58,8 +58,11 @@ git clone "$madlib_source" "$renderer_checkout/projects/working/template_madlib"
 
 cd "$renderer_checkout/projects/working/template_madlib"
 mv output "$render_workspace/previous-output"
+uv sync --locked --extra dev --python 3.15
+uv run --no-sync --python 3.15 pytest tests/ --cov=src --cov-fail-under=90
+
+# Use the established Python 3.14 plot environment for the publication build.
 uv sync --locked --extra dev --python 3.14
-uv run --no-sync --python 3.14 pytest tests/ --cov=src --cov-fail-under=90
 
 cd "$renderer_checkout"
 uv sync --locked
@@ -67,6 +70,9 @@ uv run --no-sync python scripts/pipeline/stage_02_analysis.py --project working/
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/template_madlib
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/template_madlib
 ```
+
+The test command also supports Python 3.14. Sync for that version and use
+`3.14` in both commands to run the same coverage gate.
 
 Stage 02 generates the token inventory, hydrated manuscript, figure
 registry, and project output-validation receipt. The combined descriptive
