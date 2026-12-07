@@ -4,7 +4,7 @@ Core generation logic for `template_madlib`.
 
 | Module | Contract |
 | --- | --- |
-| `config.py` | Parses `madlib:` from `docs/manuscript/config.yaml`; validates lexicon, slots, section conditions, section titles, narrative moves, method protocol, design principles, pipeline phases, evaluation criteria, QA probes, failure modes, authoring obligations, visualization controls, audit rules, and contribution claims; records explicit/default config paths. |
+| `config.py` | Parses `madlib:` from `manuscript/config.yaml`; validates lexicon, slots, section conditions, section titles, narrative moves, method protocol, design principles, pipeline phases, evaluation criteria, QA probes, failure modes, authoring obligations, visualization controls, audit rules, and contribution claims; records explicit/default config paths. |
 | `config_models.py` | Typed dataclasses and default schema constants (section keys/titles, schema version, required lexicon categories, composition depths) that `config.py` validates against and returns. |
 | `tokens.py` | Expands slots into deterministic token choices from seed, category, slot name, ordinal, and full category inventory. |
 | `run.py` | Builds a `MadlibRun` session (config + token plan + sections + field counts) consumed by analysis and variable generation. |
@@ -26,5 +26,5 @@ The important invariant is simple: config changes flow through source code into 
 When a fork changes the generation method, update `config.py` validation if the schema changes, the relevant `composition_*` / `figure_specs` prose, `analysis_*` artifacts or figures, `manuscript_variables.py` exported placeholders, and tests in the same pass. Do not describe a new method step unless it has a config row, an evidence artifact or table, and a gate that can fail. Do not describe a review handoff unless the copied-output surface includes the data, reports, figures, validation results, and copy statistics needed to inspect it.
 
 ```bash
-uv run --extra dev pytest tests/ --cov=src --cov-fail-under=90
+uv run pytest projects/templates/template_madlib/tests/ --cov=projects/templates/template_madlib/src --cov-fail-under=90
 ```

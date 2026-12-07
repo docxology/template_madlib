@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-from src.analysis import generate_artifacts
-from src.analysis_fields import configured_field_counts, configured_field_inventory
-from src.analysis_figures import (
+from template_madlib.analysis import generate_artifacts
+from template_madlib.analysis_fields import configured_field_counts, configured_field_inventory
+from template_madlib.analysis_figures import (
     write_configured_field_matrix,
     write_cover_overview_figure,
     write_field_origin_summary,
@@ -20,8 +20,8 @@ from src.analysis_figures import (
     write_token_density_figure,
     write_token_injection_flow_figure,
 )
-from src.markdown_tables import artifact_markdown_tables
-from src.composition import (
+from template_madlib.markdown_tables import artifact_markdown_tables
+from template_madlib.composition import (
     build_authoring_obligation_table,
     build_audit_rule_table,
     build_design_principle_table,
@@ -36,9 +36,9 @@ from src.composition import (
     build_quality_probe_table,
     section_title_variables,
 )
-from src.config import load_madlib_config
-from src.tokens import generate_token_plan
-from .helpers import base_payload, write_config
+from template_madlib.config import load_madlib_config
+from template_madlib.tokens import generate_token_plan
+from helpers import base_payload, write_config
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -79,7 +79,9 @@ def test_markdown_tables_include_live_plan(tmp_path: Path) -> None:
     assert "load config, expand slots" not in table
     assert "**methods** — load config, expand slots" in narratives.split("\n\n")
     assert "`FIRST_ADJECTIVE`" in inventory_table
-    assert re.search(r"`manuscript/config.yaml#madlib.lexicon.adjectives`\\\[[0-9]+\\\]", inventory_table)
+    assert "madlib.lexicon.adjectives" in inventory_table
+    assert all(choice.source_key in inventory_table.replace("`", "") for choice in plan.choices)
+    assert "`manuscript/config.yaml#madlib.lexicon.adjectives`[" in inventory_table
 
     field_inventory = configured_field_inventory(config, plan)
     field_counts = configured_field_counts(config, field_inventory)
@@ -182,6 +184,16 @@ def test_generate_artifacts_writes_data_reports_and_figure(tmp_path: Path) -> No
     assert registry["fig:configured-field-matrix"]["filename"] == "configured_field_matrix.png"
     assert registry["fig:section-configuration-heatmap"]["filename"] == "section_configuration_heatmap.png"
     assert registry["fig:field-origin-summary"]["filename"] == "field_origin_summary.png"
+    assert len(registry) == 9
+    assert all(
+        isinstance(record.get("metadata"), dict)
+        and isinstance(record["metadata"].get("alt_text"), str)
+        and record["metadata"]["alt_text"].strip()
+        for record in registry.values()
+    )
+    assert "does not imply external validation" in registry["fig:madlib-cover-overview"]["metadata"]["alt_text"]
+    assert "not vocabulary-size or prose-quality scores" in registry["fig:token-density"]["metadata"]["alt_text"]
+    assert "not results showing that the gates passed" in registry["fig:quality-gate-matrix"]["metadata"]["alt_text"]
     section_plan = json.loads(artifacts["section_plan"].read_text(encoding="utf-8"))
     assert "madlib.seed" in section_plan["explicit_paths"]
     assert "madlib.visualizations.enabled" in section_plan["defaulted_paths"]
@@ -206,7 +218,6 @@ def test_artifact_markdown_tables_match_generation(tmp_path: Path) -> None:
     assert "CONFIGURED_FIELD_TABLE" in tables
     assert "CONFIGURED_FIELD_SUMMARY_TABLE" in tables
     assert "CONFIGURATION_FIGURES" in tables
-    assert "CONFIGURED_FIELD_FIGURES" in tables
     assert "METHODS_FIGURES" in tables
     assert "RESULTS_FIGURES" in tables
     assert "EVALUATION_FIGURES" in tables
@@ -222,7 +233,7 @@ def test_artifact_markdown_tables_match_generation(tmp_path: Path) -> None:
     assert "madlib.seed" in tables["CONFIGURED_FIELD_TABLE"]
     assert "Deterministic token-injection flow" in tables["METHODS_FIGURES"]
     assert "Section token allocation" in tables["RESULTS_FIGURES"]
-    assert "Configured field origin matrix" in tables["CONFIGURED_FIELD_FIGURES"]
+    assert "Configured field origin matrix" in tables["CONFIGURATION_FIGURES"]
     assert "Quality gate matrix" in tables["EVALUATION_FIGURES"]
 
     registry = json.loads(artifacts["figure_registry"].read_text(encoding="utf-8"))
@@ -266,7 +277,7 @@ def test_write_token_density_figure_handles_minimal_plan(tmp_path: Path) -> None
 
 
 def test_project_cover_config_points_to_generated_file() -> None:
-    config = yaml.safe_load((PROJECT_ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PROJECT_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
 
     assert config["paper"]["cover"]["image"] == "figures/madlib_cover_overview.png"
     artifacts = generate_artifacts(PROJECT_ROOT)
@@ -277,7 +288,7 @@ def test_project_cover_config_points_to_generated_file() -> None:
 
 
 def test_project_config_declares_expanded_method_surface() -> None:
-    config = yaml.safe_load((PROJECT_ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PROJECT_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
     madlib = config["madlib"]
 
     protocol_names = {row["name"] for row in madlib["method_protocol"]}
@@ -306,9 +317,9 @@ def test_project_config_declares_expanded_method_surface() -> None:
 
 
 def test_project_docs_and_claim_ledger_describe_review_packet_contract() -> None:
-    readme = (PROJECT_ROOT / "docs" / "workflow.md").read_text(encoding="utf-8")
-    standalone = (PROJECT_ROOT / "docs" / "forking.md").read_text(encoding="utf-8")
-    manuscript_readme = (PROJECT_ROOT / "docs" / "manuscript" / "README.md").read_text(encoding="utf-8")
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    standalone = (PROJECT_ROOT / "STANDALONE.md").read_text(encoding="utf-8")
+    manuscript_readme = (PROJECT_ROOT / "manuscript" / "README.md").read_text(encoding="utf-8")
     todo = (PROJECT_ROOT / "TODO.md").read_text(encoding="utf-8")
     tests_agents = (PROJECT_ROOT / "tests" / "AGENTS.md").read_text(encoding="utf-8")
     claim_ledger = yaml.safe_load((PROJECT_ROOT / "data" / "claim_ledger.yaml").read_text(encoding="utf-8"))
@@ -353,7 +364,7 @@ def test_claim_ledger_doi_claim_matches_live_config_publication_fields() -> None
     diverge again in either direction: a real DOI in config that the ledger
     still calls blank, or a blank config DOI that the ledger claims is live.
     """
-    config = yaml.safe_load((PROJECT_ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PROJECT_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
     publication = config["publication"]
     live_doi = publication.get("doi", "")
     live_version_doi = publication.get("version_doi", "")

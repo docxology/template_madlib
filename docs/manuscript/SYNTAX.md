@@ -9,7 +9,6 @@ Use uppercase placeholders such as:
 - `{{RESULTS_FIGURES}}`
 - `{{CONFIGURATION_FIGURES}}`
 - `{{EVALUATION_FIGURES}}`
-- `{{CONFIGURED_FIELD_FIGURES}}`
 - `{{CONFIGURED_FIELD_SUMMARY_TABLE}}`
 - `{{CONFIGURED_FIELD_TABLE}}`
 - `{{DESIGN_PRINCIPLE_TABLE}}`
@@ -29,14 +28,13 @@ Do not hard-code manuscript figures in section shells. Use generated figure grou
 - `{{CONFIGURATION_FIGURES}}`: configured-field origin, section coverage, and field-origin summary.
 - `{{EVALUATION_FIGURES}}`: quality-gate matrix.
 
-`{{CONFIGURED_FIELD_FIGURES}}` is retained as a compatibility alias for `{{CONFIGURATION_FIGURES}}`.
 The PDF cover image is declared with `paper.cover.image` and generated as
 `output/figures/madlib_cover_overview.png`.
 
 Keep Methods content large-grain. Do not replace `{{METHODS_BODY}}` with hand-authored prose in
-`docs/manuscript/02_methodology.md`; expand `madlib.method_protocol`, `madlib.pipeline_phases`,
+`manuscript/02_methodology.md`; expand `madlib.method_protocol`, `madlib.pipeline_phases`,
 `madlib.quality_probes`, `madlib.failure_modes`, `madlib.audit_rules`, `madlib.contribution_claims`,
-and `src/composition.py` instead. Generated output under `output/manuscript/`, rendered PDF/HTML/slides,
+and `src/template_madlib/composition.py` instead. Generated output under `output/manuscript/`, rendered PDF/HTML/slides,
 and copied deliverables are disposable Stage 02-05 products.
 
 Do not hard-code review-packet lists, token-selection invariants, claim-ledger boundaries, or fork-migration

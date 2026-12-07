@@ -10,12 +10,10 @@ This file contains LaTeX packages and commands that are automatically injected i
 \usepackage{amssymb}
 \usepackage{amsfonts}
 \usepackage{amsthm}
-\newtheorem{theorem}{Theorem}
-\newtheorem{remark}{Remark}
-\newtheorem{example}{Example}
 
 % Document layout
 \usepackage{geometry}
+% Include the page-number footer inside the declared physical page margins.
 \geometry{margin=0.25in,includefoot}
 \usepackage{float}
 \usepackage{graphicx}
@@ -46,18 +44,22 @@ This file contains LaTeX packages and commands that are automatically injected i
 \usepackage{natbib}
 
 % ── Unicode-capable mono font for code listings ──────────────────────
-% JuliaMono (TeX Live 2026) covers the full math/Greek glyph set used in
+% JuliaMono covers the full math/Greek glyph set used in
 % scientific code blocks; the default lmmono lacks \alpha/\mu/\partial/\nabla.
 %
-% Expose the JuliaMono faces through the TeX font search path.
+% JuliaMono's four face files must be available through the normal TeX
+% font search path (kpathsea / TTFONTS), without a machine-specific Path.
+% Hosted acceptance prepares the pinned family and its TTFONTS directory.
+% Local installs must expose JuliaMono-*.ttf through their TeX font search
+% path; missing faces remain a compilation error.
 \usepackage{fontspec}
 \setmonofont{JuliaMono-Regular}[
+  Scale          = 0.92,
   Extension      = .ttf,
   UprightFont    = *,
   BoldFont       = JuliaMono-Bold,
   ItalicFont     = JuliaMono-RegularItalic,
   BoldItalicFont = JuliaMono-BoldItalic,
-  Scale          = MatchLowercase,
 ]
 
 % Math font for unicode-math: Latin Modern Math (TeX Live) has full BMP

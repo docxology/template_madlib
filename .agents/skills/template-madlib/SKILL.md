@@ -9,9 +9,8 @@ tags: [exemplar, madlib, token-injection, imrad]
 
 # template-madlib
 
-Project-scoped skill for this exemplar. In the `docxology/template` monorepo it
-lives at `projects/templates/template_madlib/`; this repository is the standalone
-publication mirror, so the project root is the repository root.
+Project-scoped skill for the in-repo exemplar at
+`projects/templates/template_madlib/`. Load this when working inside the project.
 
 ## When to Use
 
@@ -23,9 +22,14 @@ publication mirror, so the project root is the repository root.
 
 ## Quick Reference
 
-Follow the [pinned runner setup](../../../docs/manuscript/README.md#render-and-validate-this-checkout).
-Run the locked coverage gate from the registered project checkout. Run Stages
-02–05 from the pinned Template root for `working/template_madlib`.
+```bash
+# From the repository root
+uv run pytest projects/templates/template_madlib/tests --cov=projects/templates/template_madlib/src --cov-fail-under=90
+uv run python scripts/pipeline/stage_02_analysis.py --project templates/template_madlib
+uv run python scripts/pipeline/stage_03_render.py --project templates/template_madlib
+uv run python scripts/pipeline/stage_04_validate.py --project templates/template_madlib
+uv run python scripts/pipeline/stage_05_copy.py --project templates/template_madlib
+```
 
 ## Pitfalls
 
@@ -34,13 +38,12 @@ Run the locked coverage gate from the registered project checkout. Run Stages
 - **No mocks.** All tests must use real data, real files, and real computation.
 - **Outputs are disposable.** Never hand-edit `output/` — regenerate from
   source and config.
-- **Check the working directory.** Tests start in the registered project so
-  hydration can find the pinned package. Shared stages start in the pinned
-  Template root and select that project.
+- **Run from the repo root.** Commands assume the template monorepo root
+  as working directory unless the child `AGENTS.md` states otherwise.
 
 ## Cross-refs
 
 - Project contract: [`AGENTS.md`](../../../AGENTS.md)
 - README: [`README.md`](../../../README.md)
 - TODO: [`TODO.md`](../../../TODO.md)
-- Standalone notes: [`STANDALONE.md`](../../../STANDALONE.md)
+- Exemplar roster: [`projects/AGENTS.md`](../../../../../AGENTS.md)

@@ -1,11 +1,11 @@
 paper:
   title: "Template Madlib: Deterministic Token Injection for Conditional IMRAD Manuscripts"
   subtitle: "A public exemplar for source-owned lexical composition"
-  version: "0.1.1"
+  version: "0.2.0"
   date: "2026-06-26"
   cover:
     image: "figures/madlib_cover_overview.png"
-    alt: "A flowchart links YAML settings, token choices, manuscript sections, evidence, and outputs, with panels summarizing configuration and checks."
+    alt: "A flowchart links YAML configuration, token choices, manuscript sections, evidence, and reader outputs above four summary panels."
     title: "Configuration-to-manuscript audit overview"
     description: "Generated cover visualization showing how YAML declarations become token choices, conditional sections, validation gates, and rendered outputs."
 
@@ -17,6 +17,10 @@ authors:
     corresponding: true
 
 publication:
+  release_status: "unreleased"
+  intended_version: "0.2.0"
+  platform_version: "5.2.0"
+  last_published_version: "0.1.1"
   doi: "10.5281/zenodo.20786638"
   version_doi: "10.5281/zenodo.20932025"
   version_record: "https://zenodo.org/records/20932025"
@@ -46,8 +50,6 @@ keywords:
 metadata:
   license: "MIT"
   language: "en"
-
-manuscript_dir: "docs/manuscript"
 
 render:
   formats:
@@ -180,7 +182,7 @@ madlib:
       - "document fork migration notes"
   method_protocol:
     - name: "Ingest declared manuscript schema"
-      action: "Parse paper metadata and the madlib block from docs/manuscript/config.yaml before any prose or figures are composed."
+      action: "Parse paper metadata and the madlib block from manuscript/config.yaml before any prose or figures are composed."
       evidence: "Config validation tests and MadlibConfig construction from the committed YAML."
       output: "MadlibConfig"
     - name: "Declare review scenario"
@@ -320,7 +322,7 @@ madlib:
     - name: "Digest invariant drift"
       risk: "A future edit lets renderer state, file order, or ambient prose influence token selection."
       detection: "Seed-stability, category-sensitivity, and method-invariant tests."
-      mitigation: "Keep token selection isolated in src/tokens.py and document allowed digest inputs in Methods."
+      mitigation: "Keep token selection isolated in src/template_madlib/tokens.py and document allowed digest inputs in Methods."
     - name: "Claim ledger omission"
       risk: "A generated claim appears in prose or documentation without a matching local evidence row or non-claim boundary."
       detection: "Claim ledger review, evidence registry validation, and documentation review."
@@ -375,7 +377,7 @@ madlib:
       manuscript_effect: "Standalone notes, authoring obligations, and claim-ledger boundaries name fork responsibilities."
   pipeline_phases:
     - name: "Schema intake"
-      input_artifact: "docs/manuscript/config.yaml"
+      input_artifact: "manuscript/config.yaml"
       transformation: "Load paper metadata and validate the madlib schema before generation."
       output_artifact: "MadlibConfig"
       guard: "config parser tests"
@@ -463,7 +465,7 @@ madlib:
     - name: "Method row completeness"
       question: "Does the protocol table cover schema intake, token planning, composition, figures, validation, copy, and review handoff?"
       passing_signal: "method_protocol includes rows for every major pipeline responsibility."
-      artifact: "docs/manuscript/config.yaml and output/data/section_plan.json"
+      artifact: "manuscript/config.yaml and output/data/section_plan.json"
     - name: "Field-origin visibility"
       question: "Can a reviewer tell which visible fields were authored and which were defaulted?"
       passing_signal: "Configured-field inventory and summary tables report explicit and defaulted paths."
@@ -503,7 +505,7 @@ madlib:
     - name: "Digest invariant review"
       question: "Are the allowed token-selection inputs documented and protected by tests?"
       passing_signal: "Methods prose names the digest inputs and token tests prove seed/category sensitivity."
-      artifact: "src/tokens.py and output/manuscript/02_methodology.md"
+      artifact: "src/template_madlib/tokens.py and output/manuscript/02_methodology.md"
     - name: "Claim-ledger alignment"
       question: "Do method and documentation claims point to config, source, generated artifacts, or explicit non-claim boundaries?"
       passing_signal: "Claim-ledger rows cover expanded method protocol and fork-validator boundaries."
@@ -515,14 +517,14 @@ madlib:
     - name: "Fork migration sufficiency"
       question: "Does the documentation tell forks which surfaces to change before adding domain claims?"
       passing_signal: "README, STANDALONE, manuscript README, and Authoring Contract list config, source, test, validator, and claim-ledger obligations."
-      artifact: "README.md, STANDALONE.md, docs/manuscript/README.md, and output/manuscript/10_authoring_contract.md"
+      artifact: "README.md, STANDALONE.md, manuscript/README.md, and output/manuscript/10_authoring_contract.md"
   authoring_obligations:
     - name: "Review generated claims"
       obligation: "Inspect hydrated manuscript bodies before copied outputs are treated as reader-ready."
       review_surface: "output/manuscript and output/web"
     - name: "Review config diffs"
       obligation: "Treat lexicon, slot, title, move, and section-switch edits as source-data changes."
-      review_surface: "docs/manuscript/config.yaml"
+      review_surface: "manuscript/config.yaml"
     - name: "Extend claim evidence"
       obligation: "Update the claim ledger when generated prose adds a new claim boundary."
       review_surface: "data/claim_ledger.yaml"
@@ -534,7 +536,7 @@ madlib:
       review_surface: "pipeline command logs"
     - name: "Review method invariants"
       obligation: "Confirm changed tokens are explained only by seed, slot, category, ordinal, or category inventory changes."
-      review_surface: "src/tokens.py, token_inventory.json, and output/manuscript/02_methodology.md"
+      review_surface: "src/template_madlib/tokens.py, token_inventory.json, and output/manuscript/02_methodology.md"
     - name: "Assemble reviewer packet"
       obligation: "Provide hydrated manuscript, rendered outputs, figures, data, reports, validation report, and output statistics together."
       review_surface: "output/templates/template_madlib"

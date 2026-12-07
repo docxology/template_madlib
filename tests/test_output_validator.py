@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
-from src.config import SECTION_KEYS, load_madlib_config
-from src.output_validator import (
+from template_madlib.config import SECTION_KEYS, load_madlib_config
+from template_madlib.output_validator import (
     DECLARED_FIGURE_FILES,
     OutputValidationResult,
     validate_generated_outputs,
     write_validation_report,
 )
-from .helpers import base_payload, write_config
+from helpers import base_payload, write_config
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -101,6 +100,7 @@ def _write_minimal_outputs(root: Path) -> None:
             "label": "fig:" + filename.removesuffix(".png").replace("_", "-"),
             "section": "Results",
             "generated_by": "tests",
+            "metadata": {"alt_text": f"Generated test figure for {filename}."},
         }
         for filename in DECLARED_FIGURE_FILES
         if filename != "figure_registry.json"
@@ -121,22 +121,11 @@ def _write_minimal_outputs(root: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_validator_passes_on_fresh_canonical_outputs(tmp_path: Path) -> None:
-    """Validate rebuilt Stage 02 evidence without rewriting a release snapshot."""
-    from infrastructure.rendering.manuscript_injection import write_resolved_manuscript_tree
-
-    from src.analysis import generate_artifacts
-    from src.manuscript_variables import generate_variables, save_variables
-
-    source = Path("docs/manuscript")
-    shutil.copytree(PROJECT_ROOT / source, tmp_path / source)
-    generate_artifacts(tmp_path)
-    variables = generate_variables(tmp_path)
-    save_variables(variables, tmp_path / "output" / "data" / "manuscript_variables.json")
-    write_resolved_manuscript_tree(tmp_path, variables)
-
-    result = validate_generated_outputs(tmp_path)
+def test_validator_passes_on_committed_outputs() -> None:
+    """The regenerated, committed Stage 02 outputs must validate cleanly."""
+    result = validate_generated_outputs(PROJECT_ROOT)
     assert result.passed, [issue.message for issue in result.issues]
+    assert len(result.issues) == 0
 
 
 def test_validator_passes_on_minimal_fixture(tmp_path: Path) -> None:
@@ -345,10 +334,26 @@ def test_registry_file_missing_reported(tmp_path: Path) -> None:
     assert "figure-set-incomplete" in codes
 
 
+def test_registry_missing_or_blank_alt_text_reported(tmp_path: Path) -> None:
+    _write_minimal_outputs(tmp_path)
+    path = tmp_path / "output" / "figures" / "figure_registry.json"
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    registry["fig:token-density"].pop("metadata")
+    registry["fig:quality-gate-matrix"]["metadata"]["alt_text"] = "   "
+    path.write_text(json.dumps(registry, indent=2), encoding="utf-8")
+
+    result = validate_generated_outputs(tmp_path)
+
+    assert "registry-alt-missing" in _codes(result)
+    issue = next(issue for issue in result.issues if issue.code == "registry-alt-missing")
+    assert "fig:token-density" in issue.message
+    assert "fig:quality-gate-matrix" in issue.message
+
+
 def test_figure_ref_unregistered_reported(tmp_path: Path) -> None:
     _write_minimal_outputs(tmp_path)
     (tmp_path / "output" / "manuscript" / "03_results.md").write_text(
-        "![ghost](../figures/ghost.png)\n", encoding="utf-8"
+        "![ghost](../output/figures/ghost.png)\n", encoding="utf-8"
     )
     assert "figure-ref-unregistered" in _codes(validate_generated_outputs(tmp_path))
 
