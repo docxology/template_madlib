@@ -1,5 +1,7 @@
 # Template Madlib — Deterministic Token-Injection Exemplar
 
+**Publication:** Template Madlib — Deterministic Token-Injection Exemplar — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20786638](https://doi.org/10.5281/zenodo.20786638) · [Cite this work](CITATION.cff)
+
 `template_madlib` is a public canonical exemplar for configuration-driven manuscript generation. It uses a Mad Lib style vocabulary surface, but the point is not novelty prose. The point is to show how conditional text, section titles, method steps, design principles, QA probes, authoring obligations, configured-field origins, token provenance, and publication boundaries can be generated from tracked config plus project-local source code.
 
 ![Deterministic token-injection cover overview from tracked YAML configuration through source-generated figures and hydrated IMRAD manuscript](output/figures/madlib_cover_overview.png)
