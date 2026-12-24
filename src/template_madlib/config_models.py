@@ -253,6 +253,7 @@ class MadlibConfig:
     audit_rules: tuple[str, ...]
     contribution_claims: tuple[str, ...]
     config_path: Path
+    config_source: str
 
     @property
     def enabled_sections(self) -> tuple[str, ...]:

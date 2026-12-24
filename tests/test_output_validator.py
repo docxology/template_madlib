@@ -45,14 +45,14 @@ def _write_minimal_outputs(root: Path) -> None:
                     "value": f"value-{name.lower()}",
                     "section": slot.section,
                     "ordinal": ordinal,
-                    "source_key": f"manuscript/config.yaml#madlib.lexicon.{slot.category}[0]",
+                    "source_key": f"{config.config_source}#madlib.lexicon.{slot.category}[0]",
                 }
             )
             provenance[name] = {
                 "category": slot.category,
                 "value": f"value-{name.lower()}",
                 "section": slot.section,
-                "source": f"manuscript/config.yaml#madlib.lexicon.{slot.category}[0]",
+                "source": f"{config.config_source}#madlib.lexicon.{slot.category}[0]",
             }
     (data / "token_inventory.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
     (data / "section_plan.json").write_text(

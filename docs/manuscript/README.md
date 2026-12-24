@@ -1,6 +1,6 @@
 # Manuscript
 
-The manuscript directory is intentionally sparse. Numbered Markdown files carry section shells and large-grain placeholders such as `{{METHODS_BODY}}`, `{{METHOD_PROTOCOL_TABLE}}`, and `{{TITLE_RESULTS}}`. The actual content is generated from `manuscript/config.yaml` plus `src/` logic.
+The manuscript directory is intentionally sparse. Numbered Markdown files carry section shells and large-grain placeholders such as `{{METHODS_BODY}}`, `{{METHOD_PROTOCOL_TABLE}}`, and `{{TITLE_RESULTS}}`. The actual content is generated from `docs/manuscript/config.yaml` plus `src/` logic.
 
 Important config blocks:
 

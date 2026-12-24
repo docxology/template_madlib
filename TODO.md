@@ -23,7 +23,7 @@ keeps a capability blocked rather than silently promoting it.
 
 ## Configurable-surface gaps
 
-- Keep `manuscript/config.yaml.example` placeholder-safe while retaining every required schema block a fork needs.
+- Keep `docs/manuscript/config.yaml.example` placeholder-safe while retaining every required schema block a fork needs.
 Forking with a stripped schema block is the known-wrong starting point the required-block rule exists to prevent.
 - Schema-level validation is required before any new optional madlib section or generated figure enters the public contract; a malformed or unknown section block must fail composition (negative control: an invented token key is flagged by the QA probes rather than hydrated silently).
 
@@ -44,9 +44,9 @@ Forking with a stripped schema block is the known-wrong starting point the requi
 
 The rows below describe remaining acceptance and repairs, not a claim that
 existing implementations are missing. Inspect current source and the dated
-[program record](../../../docs/maintenance/platform-4-upgrade.md) first.
+[program record](https://github.com/docxology/template/blob/main/docs/maintenance/platform-4-upgrade.md) first.
 Set `P4_PROJECT_ROOT` to this project's absolute canonical checkout and prepare
-its locked environment using the [runtime matrix guide](../../../docs/development/public-runtime-matrix.md).
+its locked environment using the [runtime matrix guide](https://github.com/docxology/template/blob/main/docs/development/public-runtime-matrix.md).
 Run one project per pytest process under the producer's declared finite outer
 deadline and source-owned per-case limits. The whole-selection domain command
 is an explicit acceptance opt-in: prepare its declared unpaid tool/model
