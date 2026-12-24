@@ -10,7 +10,7 @@ The governing constraint is publication claims stay local until release. The sou
 
 The configured method moves are validate config before composition, declare review scenario and method invariants, separate explicit YAML fields from loader defaults, govern lexicon categories as reviewable data, expand slots through seeded digest selection, allocate slot choices to enabled manuscript sections, compose conditional section bodies, assemble method evidence tables and visual audit figures, align generated claims with the claim ledger, emit evidence artifacts before rendering, verify that no unresolved placeholders remain, assemble a reviewer packet from regenerated artifacts, and preserve human review before publication claims. The protocol sequence is Ingest declared manuscript schema produces `MadlibConfig`; Declare review scenario produces `review scenario`; Track field origin produces `explicit/default path inventory`; Govern lexicon categories produces `validated lexicon`; Construct digest selection material produces `digest input records`; Record selection invariants produces `selection invariant set`; Expand slot declarations produces `TokenPlan`; Apply section conditions produces `enabled section set`; Compose conditional IMRAD bodies produces `section variables`; Assemble evidence tables produces `Markdown evidence tables`; Align claims with evidence ledger produces `claim-aligned evidence surface`; Generate visual audit surface produces `registered figure set`; Emit machine-readable artifacts produces `output/data, output/reports, and output/figures`; Hydrate manuscript shell produces `output/manuscript`; Render and validate deliverables produces `validated project output`; Assemble reviewer packet produces `review packet`; Copy review surface produces `copied publication-review bundle`; Document fork migration produces `fork migration notes`. These steps make the method auditable from three directions: tests inspect the Python behavior, generated artifacts expose the token plan, and manuscript validation confirms that no unresolved placeholder survives into rendered outputs.
 
-The config-origin inventory currently separates 125 explicit YAML path(s) from 11 loader-defaulted path(s). Treating origin as method evidence prevents a rendered field from looking equally authored when it was actually inherited from the loader. The same inventory drives configured-field tables and figures, so reviewers can inspect which schema blocks were intentionally set before judging the generated prose.
+The config-origin inventory currently separates 126 explicit YAML path(s) from 11 loader-defaulted path(s). Treating origin as method evidence prevents a rendered field from looking equally authored when it was actually inherited from the loader. The same inventory drives configured-field tables and figures, so reviewers can inspect which schema blocks were intentionally set before judging the generated prose.
 
 Method invariants are reviewed as their own artifact. Token choices are allowed to change when the seed, slot name, category, ordinal, or ordered category inventory changes; they are not allowed to change because PDF rendering, HTML rendering, file-copy order, or hand-edited output changed. This separates generation logic from presentation logic.
 
@@ -34,7 +34,7 @@ The claim-boundary contract is also generated. The audit-rule list contains 12 r
 
 Fork migration closes the method. A downstream project should update config rows, source-owned composition, validators, claim-ledger entries, and documentation before replacing exemplar vocabulary with domain claims. Without that migration work, the fork has only changed words, not the evidential status of the generated manuscript.
 
-![Deterministic token-injection flow](../output/figures/token_injection_flow.png){#fig:token-injection-flow}
+![Deterministic token-injection flow](../figures/token_injection_flow.png){#fig:token-injection-flow}
 
 ## Design Principles
 
@@ -101,19 +101,43 @@ Fork migration closes the method. A downstream project should update config rows
 
 ## Section Plan
 
-| Section | Render title | Enabled | Token choices | Narrative moves |
-| --- | --- | ---: | ---: | --- |
-| abstract | Abstract | True | 3 | state the manuscript-generation problem, name the deterministic intervention, summarize the audit surface |
-| introduction | Introduction: Lexicon as Data and Manuscript as Build Artifact | True | 8 | separate playful Mad Lib syntax from research claims, identify drift between prose and source data, frame configuration as an inspectable dataset, position conditional prose as a reproducibility problem |
-| methods | Methods: Source-Owned Token Injection and Conditional IMRAD Assembly | True | 6 | validate config before composition, declare review scenario and method invariants, separate explicit YAML fields from loader defaults, govern lexicon categories as reviewable data, expand slots through seeded digest selection, allocate slot choices to enabled manuscript sections, compose conditional section bodies, assemble method evidence tables and visual audit figures, align generated claims with the claim ledger, emit evidence artifacts before rendering, verify that no unresolved placeholders remain, assemble a reviewer packet from regenerated artifacts, preserve human review before publication claims |
-| results | Results: Provenance, Density, and Resolved Manuscript Surface | True | 5 | report token density, show resolved section coverage, bind every manuscript token to provenance, connect the figure and inventory to the same plan |
-| discussion | Discussion: Accountability Boundaries for Generated Prose | True | 3 | bound the scholarly claim, describe useful adaptation cases, name misuse modes, preserve human authorship responsibility |
-| configuration | Configuration: Schema-Controlled Lexicon, Slots, and Narrative Moves | True | 1 | document schema ownership, show title and switch behavior, record generated counts from code |
-| evaluation | Evaluation: Gate Criteria, QA Probes, and Failure Discovery | True | 5 | name readiness criteria, connect criteria to artifacts, separate local checks from publication readiness, make failure probes visible |
-| reproducibility | Reproducibility: Seeded Regeneration and Artifact Trace | True | 2 | fix seed and config hash, write machine-readable artifacts, rerender through the shared pipeline, copy outputs only after validation |
-| limitations | Limitations: Non-Claims, Misuse Modes, and Human Review | True | 3 | state non-claims, identify misuse modes, preserve human review, require domain validators for domain claims |
-| scope | Scope: Related Generators and Responsible Forking | True | 2 | distinguish generation from truth, limit publication claims, point to local evidence, explain responsible forking |
-| authoring_contract | Authoring Contract: Human Review and Forking Obligations | True | 2 | state human responsibilities, name fork obligations, connect review to generated evidence, require domain validators before domain claims, document fork migration notes |
+| Section | Render title | Enabled | Token choices |
+|---------|-------------------------|------:|--------:|
+| abstract | Abstract | True | 3 |
+| introduction | Introduction: Lexicon as Data and Manuscript as Build Artifact | True | 8 |
+| methods | Methods: Source-Owned Token Injection and Conditional IMRAD Assembly | True | 6 |
+| results | Results: Provenance, Density, and Resolved Manuscript Surface | True | 5 |
+| discussion | Discussion: Accountability Boundaries for Generated Prose | True | 3 |
+| configuration | Configuration: Schema-Controlled Lexicon, Slots, and Narrative Moves | True | 1 |
+| evaluation | Evaluation: Gate Criteria, QA Probes, and Failure Discovery | True | 5 |
+| reproducibility | Reproducibility: Seeded Regeneration and Artifact Trace | True | 2 |
+| limitations | Limitations: Non-Claims, Misuse Modes, and Human Review | True | 3 |
+| scope | Scope: Related Generators and Responsible Forking | True | 2 |
+| authoring_contract | Authoring Contract: Human Review and Forking Obligations | True | 2 |
+
+**Narrative moves**
+
+**abstract** — state the manuscript-generation problem, name the deterministic intervention, summarize the audit surface
+
+**introduction** — separate playful Mad Lib syntax from research claims, identify drift between prose and source data, frame configuration as an inspectable dataset, position conditional prose as a reproducibility problem
+
+**methods** — validate config before composition, declare review scenario and method invariants, separate explicit YAML fields from loader defaults, govern lexicon categories as reviewable data, expand slots through seeded digest selection, allocate slot choices to enabled manuscript sections, compose conditional section bodies, assemble method evidence tables and visual audit figures, align generated claims with the claim ledger, emit evidence artifacts before rendering, verify that no unresolved placeholders remain, assemble a reviewer packet from regenerated artifacts, preserve human review before publication claims
+
+**results** — report token density, show resolved section coverage, bind every manuscript token to provenance, connect the figure and inventory to the same plan
+
+**discussion** — bound the scholarly claim, describe useful adaptation cases, name misuse modes, preserve human authorship responsibility
+
+**configuration** — document schema ownership, show title and switch behavior, record generated counts from code
+
+**evaluation** — name readiness criteria, connect criteria to artifacts, separate local checks from publication readiness, make failure probes visible
+
+**reproducibility** — fix seed and config hash, write machine-readable artifacts, rerender through the shared pipeline, copy outputs only after validation
+
+**limitations** — state non-claims, identify misuse modes, preserve human review, require domain validators for domain claims
+
+**scope** — distinguish generation from truth, limit publication claims, point to local evidence, explain responsible forking
+
+**authoring_contract** — state human responsibilities, name fork obligations, connect review to generated evidence, require domain validators before domain claims, document fork migration notes
 
 ## Audit Rules
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 from pathlib import Path
 import pytest
+import yaml
 from template_madlib.config import (
     COMPOSITION_DEPTHS,
     SECTION_KEYS,
@@ -18,6 +19,7 @@ def test_load_madlib_config_parses_valid_schema(tmp_path: Path) -> None:
 
     assert config.title == "Test Madlib"
     assert config.schema_version == 2
+    assert config.config_source == "docs/manuscript/config.yaml"
     assert config.seed == 7
     assert config.composition_depth == "deep"
     assert config.section_conditions["discussion"] is False
@@ -182,6 +184,25 @@ def test_visualization_config_rejects_unknown_fields(tmp_path: Path) -> None:
 def test_missing_config_raises(tmp_path: Path) -> None:
     with pytest.raises(MadlibConfigError, match="Missing manuscript config"):
         load_madlib_config(tmp_path)
+
+
+def test_real_project_config_loads_from_docs_manuscript() -> None:
+    project_root = Path(__file__).resolve().parent.parent
+
+    config = load_madlib_config(project_root)
+
+    assert config.config_path == project_root / "docs" / "manuscript" / "config.yaml"
+    assert config.config_source == "docs/manuscript/config.yaml"
+
+
+def test_legacy_manuscript_config_fallback(tmp_path: Path) -> None:
+    manuscript = tmp_path / "manuscript"
+    manuscript.mkdir()
+    (manuscript / "config.yaml").write_text(yaml.safe_dump(base_payload()), encoding="utf-8")
+
+    config = load_madlib_config(tmp_path)
+
+    assert config.config_source == "manuscript/config.yaml"
 
 
 def test_empty_required_lexicon_category_rejected(tmp_path: Path) -> None:

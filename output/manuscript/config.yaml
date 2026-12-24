@@ -1,10 +1,11 @@
 paper:
   title: "Template Madlib: Deterministic Token Injection for Conditional IMRAD Manuscripts"
   subtitle: "A public exemplar for source-owned lexical composition"
-  version: "0.1.1"
+  version: "0.2.0"
   date: "2026-06-26"
   cover:
     image: "figures/madlib_cover_overview.png"
+    alt: "A flowchart links YAML configuration, token choices, manuscript sections, evidence, and reader outputs above four summary panels."
     title: "Configuration-to-manuscript audit overview"
     description: "Generated cover visualization showing how YAML declarations become token choices, conditional sections, validation gates, and rendered outputs."
 
@@ -16,6 +17,10 @@ authors:
     corresponding: true
 
 publication:
+  release_status: "unreleased"
+  intended_version: "0.2.0"
+  platform_version: "5.3.0"
+  last_published_version: "0.1.1"
   doi: "10.5281/zenodo.20786638"
   version_doi: "10.5281/zenodo.20932025"
   version_record: "https://zenodo.org/records/20932025"
@@ -74,6 +79,7 @@ analysis:
     - 02_validate_outputs.py
 
 madlib:
+  schema_version: 2
   seed: 431
   composition_depth: "deep"
   hypothesis: "Deterministic lexical injection can generate a complete conditional IMRAD manuscript while preserving token provenance, section intent, and audit-ready method evidence."
@@ -280,7 +286,7 @@ madlib:
     - name: "Unresolved placeholder"
       risk: "A source Markdown token is added without a generated variable."
       detection: "Project test scans output/manuscript and rendered web output for uppercase placeholders."
-      mitigation: "Add variable generation, tests, and rerun z_generate_manuscript_variables.py before render."
+      mitigation: "Add variable generation, tests, and rerun `z_generate_manuscript_variables.py` before render."
     - name: "Overclaimed generated prose"
       risk: "Generated text implies a standalone DOI, empirical validation, or external release that does not exist."
       detection: "Claim ledger review, publication metadata review, and evidence registry validation."
@@ -316,7 +322,7 @@ madlib:
     - name: "Digest invariant drift"
       risk: "A future edit lets renderer state, file order, or ambient prose influence token selection."
       detection: "Seed-stability, category-sensitivity, and method-invariant tests."
-      mitigation: "Keep token selection isolated in src/tokens.py and document allowed digest inputs in Methods."
+      mitigation: "Keep token selection isolated in src/template_madlib/tokens.py and document allowed digest inputs in Methods."
     - name: "Claim ledger omission"
       risk: "A generated claim appears in prose or documentation without a matching local evidence row or non-claim boundary."
       detection: "Claim ledger review, evidence registry validation, and documentation review."
@@ -499,7 +505,7 @@ madlib:
     - name: "Digest invariant review"
       question: "Are the allowed token-selection inputs documented and protected by tests?"
       passing_signal: "Methods prose names the digest inputs and token tests prove seed/category sensitivity."
-      artifact: "src/tokens.py and output/manuscript/02_methodology.md"
+      artifact: "src/template_madlib/tokens.py and output/manuscript/02_methodology.md"
     - name: "Claim-ledger alignment"
       question: "Do method and documentation claims point to config, source, generated artifacts, or explicit non-claim boundaries?"
       passing_signal: "Claim-ledger rows cover expanded method protocol and fork-validator boundaries."
@@ -530,7 +536,7 @@ madlib:
       review_surface: "pipeline command logs"
     - name: "Review method invariants"
       obligation: "Confirm changed tokens are explained only by seed, slot, category, ordinal, or category inventory changes."
-      review_surface: "src/tokens.py, token_inventory.json, and output/manuscript/02_methodology.md"
+      review_surface: "src/template_madlib/tokens.py, token_inventory.json, and output/manuscript/02_methodology.md"
     - name: "Assemble reviewer packet"
       obligation: "Provide hydrated manuscript, rendered outputs, figures, data, reports, validation report, and output statistics together."
       review_surface: "output/templates/template_madlib"

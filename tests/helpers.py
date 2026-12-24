@@ -6,7 +6,7 @@ import yaml
 
 
 def write_config(root: Path, payload: dict) -> None:
-    manuscript = root / "manuscript"
+    manuscript = root / "docs" / "manuscript"
     manuscript.mkdir(parents=True)
     (manuscript / "config.yaml").write_text(yaml.safe_dump(payload), encoding="utf-8")
 
@@ -119,7 +119,7 @@ def base_payload() -> dict:
             "pipeline_phases": [
                 {
                     "name": "Schema parse",
-                    "input_artifact": "manuscript/config.yaml",
+                    "input_artifact": "docs/manuscript/config.yaml",
                     "transformation": "Load config.",
                     "output_artifact": "MadlibConfig",
                     "guard": "config tests",
@@ -150,7 +150,7 @@ def base_payload() -> dict:
                     "name": "Method completeness",
                     "question": "Do method rows cover generation, evidence, rendering, and review?",
                     "passing_signal": "Protocol and phase tables contain expected responsibilities.",
-                    "artifact": "manuscript/config.yaml",
+                    "artifact": "docs/manuscript/config.yaml",
                 },
                 {
                     "name": "Digest invariant review",

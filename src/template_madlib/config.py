@@ -28,7 +28,7 @@ from .config_models import (
 
 
 class MadlibConfigError(ValueError):
-    """Raised when `manuscript/config.yaml` fails schema or invariant validation.
+    """Raised when `docs/manuscript/config.yaml` fails schema or invariant validation.
 
     Covers missing required keys, unknown section/lexicon references, and
     other config-shape problems caught during `load_madlib_config` — always
@@ -40,7 +40,10 @@ class MadlibConfigError(ValueError):
 def load_madlib_config(project_root: Path | str) -> MadlibConfig:
     """Load madlib config from a file."""
     root = Path(project_root)
-    config_path = root / "manuscript" / "config.yaml"
+    config_path = root / "docs" / "manuscript" / "config.yaml"
+    legacy_path = root / "manuscript" / "config.yaml"
+    if not config_path.is_file() and legacy_path.is_file():
+        config_path = legacy_path
     if not config_path.is_file():
         raise MadlibConfigError(f"Missing manuscript config: {config_path}")
 
@@ -112,6 +115,7 @@ def load_madlib_config(project_root: Path | str) -> MadlibConfig:
             ),
         ),
         config_path=config_path,
+        config_source=config_path.relative_to(root).as_posix(),
     )
 
 
@@ -215,7 +219,7 @@ def _load_method_protocol(value: Any) -> tuple[MethodStep, ...]:
         return (
             MethodStep(
                 name="Load config",
-                action="Parse manuscript/config.yaml and validate madlib schema blocks.",
+                action="Parse docs/manuscript/config.yaml and validate madlib schema blocks.",
                 evidence="Config validation tests",
                 output="MadlibConfig",
             ),
@@ -356,7 +360,7 @@ def _load_pipeline_phases(value: Any) -> tuple[PipelinePhase, ...]:
         return (
             PipelinePhase(
                 name="Schema parse",
-                input_artifact="manuscript/config.yaml",
+                input_artifact="docs/manuscript/config.yaml",
                 transformation="Load and validate the madlib schema.",
                 output_artifact="MadlibConfig",
                 guard="config tests",

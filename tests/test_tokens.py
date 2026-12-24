@@ -55,7 +55,7 @@ def test_provenance_records_category_source_and_section(tmp_path: Path) -> None:
 
     assert provenance["category"] == "adjectives"
     assert provenance["section"] == "abstract"
-    assert str(provenance["source"]).startswith("manuscript/config.yaml#madlib.lexicon.adjectives")
+    assert str(provenance["source"]).startswith(f"{load_madlib_config(tmp_path).config_source}#madlib.lexicon.adjectives")
     assert plan.category_counts["nouns"] == 2
     assert plan.section_counts["introduction"] == 2
 
@@ -233,13 +233,13 @@ def test_plan_changes_when_ordinal_changes(tmp_path: Path) -> None:
 
 
 def test_source_key_references_config_path_and_category(tmp_path: Path) -> None:
-    """source_key must point to manuscript/config.yaml#madlib.lexicon.<category>[<index>]."""
+    """source_key must point to <config_source>#madlib.lexicon.<category>[<index>]."""
     write_config(tmp_path, base_payload())
     config = load_madlib_config(tmp_path)
     plan = generate_token_plan(config)
 
     for choice in plan.choices:
-        assert choice.source_key.startswith("manuscript/config.yaml#madlib.lexicon.")
+        assert choice.source_key.startswith(f"{config.config_source}#madlib.lexicon.")
         assert "[" in choice.source_key
         assert "]" in choice.source_key
 

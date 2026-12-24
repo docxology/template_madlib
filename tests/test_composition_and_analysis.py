@@ -81,7 +81,7 @@ def test_markdown_tables_include_live_plan(tmp_path: Path) -> None:
     assert "`FIRST_ADJECTIVE`" in inventory_table
     assert "madlib.lexicon.adjectives" in inventory_table
     assert all(choice.source_key in inventory_table.replace("`", "") for choice in plan.choices)
-    assert "`manuscript/config.yaml#madlib.lexicon.adjectives`[" in inventory_table
+    assert "`docs/manuscript/config.yaml#madlib.lexicon.adjectives`[" in inventory_table
 
     field_inventory = configured_field_inventory(config, plan)
     field_counts = configured_field_counts(config, field_inventory)
@@ -277,7 +277,7 @@ def test_write_token_density_figure_handles_minimal_plan(tmp_path: Path) -> None
 
 
 def test_project_cover_config_points_to_generated_file() -> None:
-    config = yaml.safe_load((PROJECT_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PROJECT_ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
 
     assert config["paper"]["cover"]["image"] == "figures/madlib_cover_overview.png"
     artifacts = generate_artifacts(PROJECT_ROOT)
@@ -288,7 +288,7 @@ def test_project_cover_config_points_to_generated_file() -> None:
 
 
 def test_project_config_declares_expanded_method_surface() -> None:
-    config = yaml.safe_load((PROJECT_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PROJECT_ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
     madlib = config["madlib"]
 
     protocol_names = {row["name"] for row in madlib["method_protocol"]}
@@ -319,7 +319,7 @@ def test_project_config_declares_expanded_method_surface() -> None:
 def test_project_docs_and_claim_ledger_describe_review_packet_contract() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     standalone = (PROJECT_ROOT / "STANDALONE.md").read_text(encoding="utf-8")
-    manuscript_readme = (PROJECT_ROOT / "manuscript" / "README.md").read_text(encoding="utf-8")
+    manuscript_readme = (PROJECT_ROOT / "docs" / "manuscript" / "README.md").read_text(encoding="utf-8")
     todo = (PROJECT_ROOT / "TODO.md").read_text(encoding="utf-8")
     tests_agents = (PROJECT_ROOT / "tests" / "AGENTS.md").read_text(encoding="utf-8")
     claim_ledger = yaml.safe_load((PROJECT_ROOT / "data" / "claim_ledger.yaml").read_text(encoding="utf-8"))
@@ -356,7 +356,7 @@ def test_claim_ledger_doi_claim_matches_live_config_publication_fields() -> None
     """Bind the DOI boundary claim's text to the live config values it describes.
 
     Regression guard: `data/claim_ledger.yaml` once asserted DOIs were "blank
-    for this exemplar" long after `manuscript/config.yaml`'s `publication.doi`
+    for this exemplar" long after `docs/manuscript/config.yaml`'s `publication.doi`
     and `publication.version_doi` were populated with real, deposited Zenodo
     records. That drift was invisible to CI because the ledger tests only
     checked claim-id/path-substring presence, never the claim's asserted
@@ -364,7 +364,7 @@ def test_claim_ledger_doi_claim_matches_live_config_publication_fields() -> None
     diverge again in either direction: a real DOI in config that the ledger
     still calls blank, or a blank config DOI that the ledger claims is live.
     """
-    config = yaml.safe_load((PROJECT_ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((PROJECT_ROOT / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
     publication = config["publication"]
     live_doi = publication.get("doi", "")
     live_version_doi = publication.get("version_doi", "")

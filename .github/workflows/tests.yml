@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install SDK wheel and project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "https://github.com/docxology/template/releases/download/v5.3.0/research_project_template-5.3.0-py3-none-any.whl#sha256=a772ae6957638d56200b4aa62738b68d7f070a201f66e071d6646d7afac75d9f"
+          python -m pip install -e ".[dev]"
+      - name: Run tests
+        run: python -m pytest tests/ --cov=src/template_madlib --cov-fail-under=90
