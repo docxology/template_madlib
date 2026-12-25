@@ -40,9 +40,15 @@ Before a fork claims a new method, update the config-owned method surface first:
 Run the project-local gate after edits:
 
 ```bash
+uv sync --extra dev
 uv run pytest tests/ --cov=src/template_madlib --cov-fail-under=90
 uv run python scripts/01_generate_madlib_artifacts.py
 uv run python scripts/z_generate_manuscript_variables.py
+uv run python scripts/02_validate_outputs.py
 ```
+
+`uv sync` fetches the release-pinned SDK wheel declared in `pyproject.toml` and
+`uv.lock`, so no monorepo checkout is needed. Stage 03-05 render, validation,
+and copy commands remain monorepo-only (`scripts/pipeline/`).
 
 Keep DOI metadata tied to real deposited records. The canonical public exemplar is published at `https://github.com/docxology/template_madlib` with concept DOI `10.5281/zenodo.20786638` and version DOI `10.5281/zenodo.20932025`; forks should replace those identifiers only after minting their own records. Do not hand-edit generated Markdown, PDF, HTML, slides, figures, reports, or copied deliverables as if they were source; regenerate them through the equivalent Stage 02-05 pipeline.

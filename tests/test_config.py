@@ -223,6 +223,24 @@ def test_missing_slot_category_rejected(tmp_path: Path) -> None:
         load_madlib_config(tmp_path)
 
 
+def test_duplicate_slot_name_rejected(tmp_path: Path) -> None:
+    payload = base_payload()
+    payload["madlib"]["slots"].append({"name": "first_adjective", "category": "adjectives", "section": "abstract"})
+    write_config(tmp_path, payload)
+
+    with pytest.raises(MadlibConfigError, match=r"madlib\.slots\[3\]\.name duplicates slot 'first_adjective'"):
+        load_madlib_config(tmp_path)
+
+
+def test_case_colliding_slot_name_rejected(tmp_path: Path) -> None:
+    payload = base_payload()
+    payload["madlib"]["slots"].append({"name": "FIRST_ADJECTIVE", "category": "adjectives", "section": "abstract"})
+    write_config(tmp_path, payload)
+
+    with pytest.raises(MadlibConfigError, match="unique case-insensitively"):
+        load_madlib_config(tmp_path)
+
+
 def test_unknown_section_condition_rejected(tmp_path: Path) -> None:
     payload = base_payload()
     payload["madlib"]["section_conditions"]["appendix"] = True

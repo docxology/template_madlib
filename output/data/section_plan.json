@@ -22,7 +22,7 @@
     {
       "name": "Review config diffs",
       "obligation": "Treat lexicon, slot, title, move, and section-switch edits as source-data changes.",
-      "review_surface": "manuscript/config.yaml"
+      "review_surface": "docs/manuscript/config.yaml"
     },
     {
       "name": "Extend claim evidence",
@@ -184,7 +184,7 @@
       "target": "Every selected token maps to category, selected value, section, and config pointer."
     },
     {
-      "evidence": "scripts/pipeline/stage_04_validate.py figure registry check.",
+      "evidence": "scripts/02_validate_outputs.py figure registry check.",
       "gate": "validation",
       "name": "Figure registry integrity",
       "target": "Every referenced figure label is present in output/figures/figure_registry.json."
@@ -196,7 +196,7 @@
       "target": "Generated manuscript numbers and claims pass the project evidence registry."
     },
     {
-      "evidence": "scripts/pipeline/stage_05_copy.py output statistics.",
+      "evidence": "output/reports/output_statistics.json from the monorepo Stage 05 copy pipeline.",
       "gate": "copy",
       "name": "Copied-output readiness",
       "target": "PDF, HTML, slides, figures, data, and reports copy into output/templates/template_madlib."
@@ -424,7 +424,7 @@
   ],
   "method_protocol": [
     {
-      "action": "Parse paper metadata and the madlib block from manuscript/config.yaml before any prose or figures are composed.",
+      "action": "Parse paper metadata and the madlib block from docs/manuscript/config.yaml before any prose or figures are composed.",
       "evidence": "Config validation tests and MadlibConfig construction from the committed YAML.",
       "name": "Ingest declared manuscript schema",
       "output": "MadlibConfig"
@@ -611,7 +611,7 @@
   "pipeline_phases": [
     {
       "guard": "config parser tests",
-      "input_artifact": "manuscript/config.yaml",
+      "input_artifact": "docs/manuscript/config.yaml",
       "name": "Schema intake",
       "output_artifact": "MadlibConfig",
       "transformation": "Load paper metadata and validate the madlib schema before generation."
@@ -731,7 +731,7 @@
   ],
   "quality_probes": [
     {
-      "artifact": "manuscript/config.yaml and output/data/section_plan.json",
+      "artifact": "docs/manuscript/config.yaml and output/data/section_plan.json",
       "name": "Method row completeness",
       "passing_signal": "method_protocol includes rows for every major pipeline responsibility.",
       "question": "Does the protocol table cover schema intake, token planning, composition, figures, validation, copy, and review handoff?"
@@ -809,7 +809,7 @@
       "question": "Can a reviewer inspect every output surface needed to audit the method?"
     },
     {
-      "artifact": "README.md, STANDALONE.md, manuscript/README.md, and output/manuscript/10_authoring_contract.md",
+      "artifact": "README.md, STANDALONE.md, docs/manuscript/README.md, and output/manuscript/10_authoring_contract.md",
       "name": "Fork migration sufficiency",
       "passing_signal": "README, STANDALONE, manuscript README, and Authoring Contract list config, source, test, validator, and claim-ledger obligations.",
       "question": "Does the documentation tell forks which surfaces to change before adding domain claims?"

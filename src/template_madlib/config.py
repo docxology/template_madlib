@@ -154,6 +154,7 @@ def _load_slots(value: Any) -> tuple[SlotSpec, ...]:
     if not isinstance(value, list) or not value:
         raise MadlibConfigError("madlib.slots must be a non-empty list")
     slots: list[SlotSpec] = []
+    seen_names: dict[str, str] = {}
     for index, item in enumerate(value):
         if not isinstance(item, dict):
             raise MadlibConfigError(f"madlib.slots[{index}] must be a mapping")
@@ -163,6 +164,13 @@ def _load_slots(value: Any) -> tuple[SlotSpec, ...]:
         count = int(item.get("count", 1))
         if not name:
             raise MadlibConfigError(f"madlib.slots[{index}].name is required")
+        normalized = name.upper()
+        if normalized in seen_names:
+            raise MadlibConfigError(
+                f"madlib.slots[{index}].name duplicates slot {seen_names[normalized]!r} "
+                f"as {name!r}; slot names must be unique case-insensitively"
+            )
+        seen_names[normalized] = name
         if not category:
             raise MadlibConfigError(f"madlib.slots[{index}].category is required")
         if count < 1:

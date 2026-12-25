@@ -1,3 +1,7 @@
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-0-start-->
+```
+
 # Abstract
 
 This exemplar asks whether a reviewable pipeline can hydrate a complete IMRAD manuscript from configuration-owned lexical data while preserving an audit trail that remains readable before and after rendering. The project deliberately keeps playful Mad Lib mechanics inside a serious reproducibility contract: the manuscript shell names large placeholders, the config declares allowable language, and the source code decides what text is emitted.
@@ -6,11 +10,19 @@ The committed seed is `431` and the current schema expands 22 slot rule(s) into 
 
 The result is not a claim that lexical substitution creates scholarship. It is a worked template for conditional manuscript assembly: section enablement, token provenance, figure registration, and unresolved-placeholder checks all become inspectable artifacts before the shared renderer produces PDF, HTML, and slides.
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-0-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-1-start-->
+```
 
 # Introduction: Lexicon as Data and Manuscript as Build Artifact
 
@@ -36,11 +48,19 @@ This exemplar is useful for protocols, educational scaffolds, review forms, temp
 | A generated-method exemplar can make review handoff auditable when the review packet includes source config, data artifacts, figures, validation results, and copy statistics. | Local exemplar claim; publication status remains config-declared and does not imply empirical validation. |
 | Fork migration guidance can reduce overclaiming when it names the source, test, validator, and evidence surfaces that must change before domain use. | Local exemplar claim; publication status remains config-declared and does not imply empirical validation. |
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-1-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-2-start-->
+```
 
 # Methods: Source-Owned Token Injection and Conditional IMRAD Assembly
 
@@ -54,7 +74,7 @@ The governing constraint is publication claims stay local until release. The sou
 
 The configured method moves are validate config before composition, declare review scenario and method invariants, separate explicit YAML fields from loader defaults, govern lexicon categories as reviewable data, expand slots through seeded digest selection, allocate slot choices to enabled manuscript sections, compose conditional section bodies, assemble method evidence tables and visual audit figures, align generated claims with the claim ledger, emit evidence artifacts before rendering, verify that no unresolved placeholders remain, assemble a reviewer packet from regenerated artifacts, and preserve human review before publication claims. The protocol sequence is Ingest declared manuscript schema produces `MadlibConfig`; Declare review scenario produces `review scenario`; Track field origin produces `explicit/default path inventory`; Govern lexicon categories produces `validated lexicon`; Construct digest selection material produces `digest input records`; Record selection invariants produces `selection invariant set`; Expand slot declarations produces `TokenPlan`; Apply section conditions produces `enabled section set`; Compose conditional IMRAD bodies produces `section variables`; Assemble evidence tables produces `Markdown evidence tables`; Align claims with evidence ledger produces `claim-aligned evidence surface`; Generate visual audit surface produces `registered figure set`; Emit machine-readable artifacts produces `output/data, output/reports, and output/figures`; Hydrate manuscript shell produces `output/manuscript`; Render and validate deliverables produces `validated project output`; Assemble reviewer packet produces `review packet`; Copy review surface produces `copied publication-review bundle`; Document fork migration produces `fork migration notes`. These steps make the method auditable from three directions: tests inspect the Python behavior, generated artifacts expose the token plan, and manuscript validation confirms that no unresolved placeholder survives into rendered outputs.
 
-The config-origin inventory currently separates 125 explicit YAML path(s) from 11 loader-defaulted path(s). Treating origin as method evidence prevents a rendered field from looking equally authored when it was actually inherited from the loader. The same inventory drives configured-field tables and figures, so reviewers can inspect which schema blocks were intentionally set before judging the generated prose.
+The config-origin inventory currently separates 126 explicit YAML path(s) from 11 loader-defaulted path(s). Treating origin as method evidence prevents a rendered field from looking equally authored when it was actually inherited from the loader. The same inventory drives configured-field tables and figures, so reviewers can inspect which schema blocks were intentionally set before judging the generated prose.
 
 Method invariants are reviewed as their own artifact. Token choices are allowed to change when the seed, slot name, category, ordinal, or ordered category inventory changes; they are not allowed to change because PDF rendering, HTML rendering, file-copy order, or hand-edited output changed. This separates generation logic from presentation logic.
 
@@ -70,7 +90,7 @@ Evaluation is part of the method rather than an afterthought. The config declare
 
 The method is organized around design principles: Configuration owns prose choices, Method surface is config-owned, Token choice is deterministic, Field origin is evidence, Sections are conditional but visible, Visual audit follows data, Generated output is disposable, Claim boundaries travel with prose, Forks must add validators, Invariants precede rendering, Diffs are review objects, Review packet is a method artifact, Fork migration is part of the method. These principles prevent the Mad Lib surface from becoming a hidden authoring channel. They require the visible manuscript to stay downstream of declared inputs, the generated outputs to remain disposable, and the audit surface to be broad enough for a reviewer to reconstruct how a sentence reached the PDF.
 
-The operational phases are Schema intake maps `manuscript/config.yaml` to `MadlibConfig`; Scenario declaration maps `MadlibConfig` to `review scenario`; Field-origin inventory maps `MadlibConfig and raw YAML keys` to `configured_field_inventory.json`; Lexicon validation maps `madlib.lexicon and madlib.slots` to `validated slot inventory`; Digest token planning maps `MadlibConfig` to `TokenPlan`; Invariant review maps `TokenPlan and method protocol` to `selection invariant set`; Slot-to-section allocation maps `TokenPlan` to `section token counts`; Section composition maps `TokenPlan and narrative moves` to `manuscript variable map`; Evidence table assembly maps `MadlibConfig and TokenPlan` to `manuscript_variables.json`; Claim-ledger alignment maps `MadlibConfig, generated prose, and data/claim_ledger.yaml` to `claim-aligned evidence surface`; Visualization emission maps `MadlibConfig, TokenPlan, and configured-field inventory` to `output/figures and figure_registry.json`; Artifact emission maps `MadlibConfig and TokenPlan` to `output/data, output/reports, and output/figures`; Manuscript hydration maps `source manuscript shells and manuscript_variables.json` to `hydrated Markdown manuscript`; Render maps `output/manuscript` to `output/pdf, output/web, and output/slides`; Validate and copy maps `project output directories` to `output/templates/template_madlib`; Review packet assembly maps `validated project output and copy statistics` to `review packet`; Fork contract documentation maps `source docs, authoring contract, and claim ledger` to `fork migration notes`. Each phase has an explicit input, transformation, output, and guard. This makes the pipeline explainable at manuscript scale: a reader can follow the path from YAML declarations to token choices, from token choices to section bodies, from section bodies to rendered artifacts, and from rendered artifacts to validation reports.
+The operational phases are Schema intake maps `docs/manuscript/config.yaml` to `MadlibConfig`; Scenario declaration maps `MadlibConfig` to `review scenario`; Field-origin inventory maps `MadlibConfig and raw YAML keys` to `configured_field_inventory.json`; Lexicon validation maps `madlib.lexicon and madlib.slots` to `validated slot inventory`; Digest token planning maps `MadlibConfig` to `TokenPlan`; Invariant review maps `TokenPlan and method protocol` to `selection invariant set`; Slot-to-section allocation maps `TokenPlan` to `section token counts`; Section composition maps `TokenPlan and narrative moves` to `manuscript variable map`; Evidence table assembly maps `MadlibConfig and TokenPlan` to `manuscript_variables.json`; Claim-ledger alignment maps `MadlibConfig, generated prose, and data/claim_ledger.yaml` to `claim-aligned evidence surface`; Visualization emission maps `MadlibConfig, TokenPlan, and configured-field inventory` to `output/figures and figure_registry.json`; Artifact emission maps `MadlibConfig and TokenPlan` to `output/data, output/reports, and output/figures`; Manuscript hydration maps `source manuscript shells and manuscript_variables.json` to `hydrated Markdown manuscript`; Render maps `output/manuscript` to `output/pdf, output/web, and output/slides`; Validate and copy maps `project output directories` to `output/templates/template_madlib`; Review packet assembly maps `validated project output and copy statistics` to `review packet`; Fork contract documentation maps `source docs, authoring contract, and claim ledger` to `fork migration notes`. Each phase has an explicit input, transformation, output, and guard. This makes the pipeline explainable at manuscript scale: a reader can follow the path from YAML declarations to token choices, from token choices to section bodies, from section bodies to rendered artifacts, and from rendered artifacts to validation reports.
 
 The reviewer packet is also a method artifact. The handoff surface is hydrated Markdown, combined PDF, web output, slides, figures, data JSON, reports, validation results, and copy statistics; a PDF alone is insufficient because it cannot show the token inventory, field-origin inventory, figure registry, validation report, or copied-output statistics. The declared authoring obligations are Review generated claims, Review config diffs, Extend claim evidence, Add domain validators, Rerun the full project path, Review method invariants, Assemble reviewer packet, Write fork migration notes, which convert that packet into review work a human can actually perform.
 
@@ -102,7 +122,7 @@ Fork migration closes the method. A downstream project should update config rows
 
 | Phase | Input | Transformation | Output | Guard |
 | --- | --- | --- | --- | --- |
-| Schema intake | `manuscript/config.yaml` | Load paper metadata and validate the madlib schema before generation. | `MadlibConfig` | config parser tests |
+| Schema intake | `docs/manuscript/config.yaml` | Load paper metadata and validate the madlib schema before generation. | `MadlibConfig` | config parser tests |
 | Scenario declaration | `MadlibConfig` | Summarize local scope, enabled sections, claim boundaries, and review handoff expectations. | `review scenario` | method protocol and contribution table tests |
 | Field-origin inventory | `MadlibConfig and raw YAML keys` | Classify supported paths as explicit or defaulted. | `configured_field_inventory.json` | configured-field inventory tests |
 | Lexicon validation | `madlib.lexicon and madlib.slots` | Reject empty required categories and slot references to missing categories. | `validated slot inventory` | malformed-config tests |
@@ -124,7 +144,7 @@ Fork migration closes the method. A downstream project should update config rows
 
 | Step | Action | Evidence | Output |
 | --- | --- | --- | --- |
-| Ingest declared manuscript schema | Parse paper metadata and the madlib block from manuscript/config.yaml before any prose or figures are composed. | Config validation tests and MadlibConfig construction from the committed YAML. | `MadlibConfig` |
+| Ingest declared manuscript schema | Parse paper metadata and the madlib block from docs/manuscript/config.yaml before any prose or figures are composed. | Config validation tests and MadlibConfig construction from the committed YAML. | `MadlibConfig` |
 | Declare review scenario | Name the manuscript scope, local claim boundary, enabled sections, and intended reviewer handoff before token generation. | section_plan.json, contribution table, and authoring contract rows. | `review scenario` |
 | Track field origin | Record every supported madlib path as explicit when it appears in YAML or defaulted when the loader supplies it. | configured_field_inventory.json and configured-field origin tests. | `explicit/default path inventory` |
 | Govern lexicon categories | Reject empty required categories, preserve project-owned optional categories, and treat every lexical list as source data. | Malformed-config tests and lexicon rows in token_inventory.json. | `validated lexicon` |
@@ -135,7 +155,7 @@ Fork migration closes the method. A downstream project should update config rows
 | Compose conditional IMRAD bodies | Build large-grain section variables from narrative moves, selected tokens, section switches, and local claim boundaries. | Generated manuscript variables and hydrated output/manuscript Markdown. | `section variables` |
 | Assemble evidence tables | Render method protocol, pipeline phase, design principle, audit rule, token inventory, section plan, and provenance tables from config and TokenPlan. | Composition tests and generated manuscript_variables.json table entries. | `Markdown evidence tables` |
 | Align claims with evidence ledger | Keep generated method, visualization, and publication-boundary claims tied to config, source modules, generated artifacts, or explicit non-claim boundaries. | data/claim_ledger.yaml and evidence registry validation. | `claim-aligned evidence surface` |
-| Generate visual audit surface | Write the cover overview, token-injection flow, section allocation, provenance trace, quality gate, and configured-field figures from generated data. | Nonblank figure tests and ../figures/figure_registry.json. | `registered figure set` |
+| Generate visual audit surface | Write the cover overview, token-injection flow, section allocation, provenance trace, quality gate, and configured-field figures from generated data. | Nonblank figure tests and output/figures/figure_registry.json. | `registered figure set` |
 | Emit machine-readable artifacts | Write token inventory, section plan, configured-field inventory, injection trace, summary reports, validation inputs, and figure registry. | Artifact-writing tests, artifact manifest, and validation reports. | `output/data, output/reports, and output/figures` |
 | Hydrate manuscript shell | Write manuscript_variables.json and resolve the source Markdown shells into output/manuscript. | Unresolved-token scan and render validation. | `output/manuscript` |
 | Render and validate deliverables | Render PDF, HTML, and slides through shared infrastructure, then validate PDFs, Markdown, figure registry, evidence registry, design overlays, and artifact manifest. | Stage 03 render log and Stage 04 validation report. | `validated project output` |
@@ -145,19 +165,43 @@ Fork migration closes the method. A downstream project should update config rows
 
 ## Section Plan
 
-| Section | Render title | Enabled | Token choices | Narrative moves |
-| --- | --- | ---: | ---: | --- |
-| abstract | Abstract | True | 3 | state the manuscript-generation problem, name the deterministic intervention, summarize the audit surface |
-| introduction | Introduction: Lexicon as Data and Manuscript as Build Artifact | True | 8 | separate playful Mad Lib syntax from research claims, identify drift between prose and source data, frame configuration as an inspectable dataset, position conditional prose as a reproducibility problem |
-| methods | Methods: Source-Owned Token Injection and Conditional IMRAD Assembly | True | 6 | validate config before composition, declare review scenario and method invariants, separate explicit YAML fields from loader defaults, govern lexicon categories as reviewable data, expand slots through seeded digest selection, allocate slot choices to enabled manuscript sections, compose conditional section bodies, assemble method evidence tables and visual audit figures, align generated claims with the claim ledger, emit evidence artifacts before rendering, verify that no unresolved placeholders remain, assemble a reviewer packet from regenerated artifacts, preserve human review before publication claims |
-| results | Results: Provenance, Density, and Resolved Manuscript Surface | True | 5 | report token density, show resolved section coverage, bind every manuscript token to provenance, connect the figure and inventory to the same plan |
-| discussion | Discussion: Accountability Boundaries for Generated Prose | True | 3 | bound the scholarly claim, describe useful adaptation cases, name misuse modes, preserve human authorship responsibility |
-| configuration | Configuration: Schema-Controlled Lexicon, Slots, and Narrative Moves | True | 1 | document schema ownership, show title and switch behavior, record generated counts from code |
-| evaluation | Evaluation: Gate Criteria, QA Probes, and Failure Discovery | True | 5 | name readiness criteria, connect criteria to artifacts, separate local checks from publication readiness, make failure probes visible |
-| reproducibility | Reproducibility: Seeded Regeneration and Artifact Trace | True | 2 | fix seed and config hash, write machine-readable artifacts, rerender through the shared pipeline, copy outputs only after validation |
-| limitations | Limitations: Non-Claims, Misuse Modes, and Human Review | True | 3 | state non-claims, identify misuse modes, preserve human review, require domain validators for domain claims |
-| scope | Scope: Related Generators and Responsible Forking | True | 2 | distinguish generation from truth, limit publication claims, point to local evidence, explain responsible forking |
-| authoring_contract | Authoring Contract: Human Review and Forking Obligations | True | 2 | state human responsibilities, name fork obligations, connect review to generated evidence, require domain validators before domain claims, document fork migration notes |
+| Section | Render title | Enabled | Token choices |
+|---------|-------------------------|------:|--------:|
+| abstract | Abstract | True | 3 |
+| introduction | Introduction: Lexicon as Data and Manuscript as Build Artifact | True | 8 |
+| methods | Methods: Source-Owned Token Injection and Conditional IMRAD Assembly | True | 6 |
+| results | Results: Provenance, Density, and Resolved Manuscript Surface | True | 5 |
+| discussion | Discussion: Accountability Boundaries for Generated Prose | True | 3 |
+| configuration | Configuration: Schema-Controlled Lexicon, Slots, and Narrative Moves | True | 1 |
+| evaluation | Evaluation: Gate Criteria, QA Probes, and Failure Discovery | True | 5 |
+| reproducibility | Reproducibility: Seeded Regeneration and Artifact Trace | True | 2 |
+| limitations | Limitations: Non-Claims, Misuse Modes, and Human Review | True | 3 |
+| scope | Scope: Related Generators and Responsible Forking | True | 2 |
+| authoring_contract | Authoring Contract: Human Review and Forking Obligations | True | 2 |
+
+**Narrative moves**
+
+**abstract** — state the manuscript-generation problem, name the deterministic intervention, summarize the audit surface
+
+**introduction** — separate playful Mad Lib syntax from research claims, identify drift between prose and source data, frame configuration as an inspectable dataset, position conditional prose as a reproducibility problem
+
+**methods** — validate config before composition, declare review scenario and method invariants, separate explicit YAML fields from loader defaults, govern lexicon categories as reviewable data, expand slots through seeded digest selection, allocate slot choices to enabled manuscript sections, compose conditional section bodies, assemble method evidence tables and visual audit figures, align generated claims with the claim ledger, emit evidence artifacts before rendering, verify that no unresolved placeholders remain, assemble a reviewer packet from regenerated artifacts, preserve human review before publication claims
+
+**results** — report token density, show resolved section coverage, bind every manuscript token to provenance, connect the figure and inventory to the same plan
+
+**discussion** — bound the scholarly claim, describe useful adaptation cases, name misuse modes, preserve human authorship responsibility
+
+**configuration** — document schema ownership, show title and switch behavior, record generated counts from code
+
+**evaluation** — name readiness criteria, connect criteria to artifacts, separate local checks from publication readiness, make failure probes visible
+
+**reproducibility** — fix seed and config hash, write machine-readable artifacts, rerender through the shared pipeline, copy outputs only after validation
+
+**limitations** — state non-claims, identify misuse modes, preserve human review, require domain validators for domain claims
+
+**scope** — distinguish generation from truth, limit publication claims, point to local evidence, explain responsible forking
+
+**authoring_contract** — state human responsibilities, name fork obligations, connect review to generated evidence, require domain validators before domain claims, document fork migration notes
 
 ## Audit Rules
 
@@ -176,11 +220,19 @@ Fork migration closes the method. A downstream project should update config rows
 | R11 | Every review handoff must include generated data, reports, figures, validation results, and copy statistics alongside PDF or HTML. |
 | R12 | Every fork migration note must name config, source, test, validator, pipeline, and claim-ledger obligations. |
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-2-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-3-start-->
+```
 
 # Results: Provenance, Density, and Resolved Manuscript Surface
 
@@ -202,46 +254,46 @@ Visualization is enabled for configured_field_matrix, section_configuration_heat
 
 | Variable | Category | Value | Section | Source |
 | --- | --- | --- | --- | --- |
-| `STUDY_ADJECTIVE` | adjectives | reviewable | abstract | `manuscript/config.yaml#madlib.lexicon.adjectives[5]` |
-| `STUDY_NOUN` | nouns | pipeline | abstract | `manuscript/config.yaml#madlib.lexicon.nouns[4]` |
-| `STUDY_VERB` | verbs | hydrate | abstract | `manuscript/config.yaml#madlib.lexicon.verbs[1]` |
-| `INTRO_NOUNS_1` | nouns | protocol | introduction | `manuscript/config.yaml#madlib.lexicon.nouns[5]` |
-| `INTRO_NOUNS_2` | nouns | section | introduction | `manuscript/config.yaml#madlib.lexicon.nouns[3]` |
-| `INTRO_NOUNS_3` | nouns | lexicon | introduction | `manuscript/config.yaml#madlib.lexicon.nouns[2]` |
-| `INTRO_NOUNS_4` | nouns | artifact | introduction | `manuscript/config.yaml#madlib.lexicon.nouns[6]` |
-| `INTRO_VERBS_1` | verbs | condition | introduction | `manuscript/config.yaml#madlib.lexicon.verbs[3]` |
-| `INTRO_VERBS_2` | verbs | bind | introduction | `manuscript/config.yaml#madlib.lexicon.verbs[6]` |
-| `INTRO_VERBS_3` | verbs | bind | introduction | `manuscript/config.yaml#madlib.lexicon.verbs[6]` |
-| `INTRO_VERBS_4` | verbs | compose | introduction | `manuscript/config.yaml#madlib.lexicon.verbs[0]` |
-| `METHOD_NAME` | methods | conditional section hydration | methods | `manuscript/config.yaml#madlib.lexicon.methods[3]` |
-| `METHOD_CONSTRAINT` | constraints | publication claims stay local until release | methods | `manuscript/config.yaml#madlib.lexicon.constraints[3]` |
-| `METHOD_ARTIFACT_1` | artifacts | token-injection flow | methods | `manuscript/config.yaml#madlib.lexicon.artifacts[6]` |
-| `METHOD_ARTIFACT_2` | artifacts | quality-gate matrix | methods | `manuscript/config.yaml#madlib.lexicon.artifacts[9]` |
-| `METHOD_QUALITY_1` | qualities | claim humility | methods | `manuscript/config.yaml#madlib.lexicon.qualities[4]` |
-| `METHOD_QUALITY_2` | qualities | render readiness | methods | `manuscript/config.yaml#madlib.lexicon.qualities[3]` |
-| `RESULT_MEASURE_1` | measures | provenance coverage | results | `manuscript/config.yaml#madlib.lexicon.measures[3]` |
-| `RESULT_MEASURE_2` | measures | evidence registry cleanliness | results | `manuscript/config.yaml#madlib.lexicon.measures[6]` |
-| `RESULT_MEASURE_3` | measures | category density | results | `manuscript/config.yaml#madlib.lexicon.measures[2]` |
-| `RESULT_ARTIFACT_1` | artifacts | configured-field figures | results | `manuscript/config.yaml#madlib.lexicon.artifacts[10]` |
-| `RESULT_ARTIFACT_2` | artifacts | token inventory | results | `manuscript/config.yaml#madlib.lexicon.artifacts[0]` |
-| `DISCUSSION_ADJECTIVE` | adjectives | auditable | discussion | `manuscript/config.yaml#madlib.lexicon.adjectives[0]` |
-| `DISCUSSION_AUDIENCE_1` | audiences | pipeline maintainers | discussion | `manuscript/config.yaml#madlib.lexicon.audiences[2]` |
-| `DISCUSSION_AUDIENCE_2` | audiences | research educators | discussion | `manuscript/config.yaml#madlib.lexicon.audiences[3]` |
-| `CONFIG_CONSTRAINT` | constraints | disabled sections retain explicit traceability | configuration | `manuscript/config.yaml#madlib.lexicon.constraints[2]` |
-| `EVALUATION_MEASURE_1` | measures | copied output readiness | evaluation | `manuscript/config.yaml#madlib.lexicon.measures[7]` |
-| `EVALUATION_MEASURE_2` | measures | figure registry completeness | evaluation | `manuscript/config.yaml#madlib.lexicon.measures[5]` |
-| `EVALUATION_MEASURE_3` | measures | category density | evaluation | `manuscript/config.yaml#madlib.lexicon.measures[2]` |
-| `EVALUATION_ARTIFACT_1` | artifacts | manuscript variable map | evaluation | `manuscript/config.yaml#madlib.lexicon.artifacts[3]` |
-| `EVALUATION_ARTIFACT_2` | artifacts | provenance trace map | evaluation | `manuscript/config.yaml#madlib.lexicon.artifacts[8]` |
-| `REPRODUCIBILITY_ARTIFACT_1` | artifacts | section plan | reproducibility | `manuscript/config.yaml#madlib.lexicon.artifacts[1]` |
-| `REPRODUCIBILITY_ARTIFACT_2` | artifacts | manuscript variable map | reproducibility | `manuscript/config.yaml#madlib.lexicon.artifacts[3]` |
-| `LIMITATION_FAILURE_1` | failures | domain misuse | limitations | `manuscript/config.yaml#madlib.lexicon.failures[4]` |
-| `LIMITATION_FAILURE_2` | failures | overclaimed generated prose | limitations | `manuscript/config.yaml#madlib.lexicon.failures[1]` |
-| `LIMITATION_FAILURE_3` | failures | figure provenance gap | limitations | `manuscript/config.yaml#madlib.lexicon.failures[3]` |
-| `SCOPE_CONSTRAINT` | constraints | all lexicon entries live in config | scope | `manuscript/config.yaml#madlib.lexicon.constraints[1]` |
-| `SCOPE_AUDIENCE` | audiences | pipeline maintainers | scope | `manuscript/config.yaml#madlib.lexicon.audiences[2]` |
-| `AUTHORING_AUDIENCE` | audiences | manuscript reviewers | authoring_contract | `manuscript/config.yaml#madlib.lexicon.audiences[1]` |
-| `AUTHORING_QUALITY` | qualities | render readiness | authoring_contract | `manuscript/config.yaml#madlib.lexicon.qualities[3]` |
+| `STUDY_ADJECTIVE` | adjectives | reviewable | abstract | `docs/manuscript/config.yaml#madlib.lexicon.adjectives`[5] |
+| `STUDY_NOUN` | nouns | pipeline | abstract | `docs/manuscript/config.yaml#madlib.lexicon.nouns`[4] |
+| `STUDY_VERB` | verbs | hydrate | abstract | `docs/manuscript/config.yaml#madlib.lexicon.verbs`[1] |
+| `INTRO_NOUNS_1` | nouns | protocol | introduction | `docs/manuscript/config.yaml#madlib.lexicon.nouns`[5] |
+| `INTRO_NOUNS_2` | nouns | section | introduction | `docs/manuscript/config.yaml#madlib.lexicon.nouns`[3] |
+| `INTRO_NOUNS_3` | nouns | lexicon | introduction | `docs/manuscript/config.yaml#madlib.lexicon.nouns`[2] |
+| `INTRO_NOUNS_4` | nouns | artifact | introduction | `docs/manuscript/config.yaml#madlib.lexicon.nouns`[6] |
+| `INTRO_VERBS_1` | verbs | condition | introduction | `docs/manuscript/config.yaml#madlib.lexicon.verbs`[3] |
+| `INTRO_VERBS_2` | verbs | bind | introduction | `docs/manuscript/config.yaml#madlib.lexicon.verbs`[6] |
+| `INTRO_VERBS_3` | verbs | bind | introduction | `docs/manuscript/config.yaml#madlib.lexicon.verbs`[6] |
+| `INTRO_VERBS_4` | verbs | compose | introduction | `docs/manuscript/config.yaml#madlib.lexicon.verbs`[0] |
+| `METHOD_NAME` | methods | conditional section hydration | methods | `docs/manuscript/config.yaml#madlib.lexicon.methods`[3] |
+| `METHOD_CONSTRAINT` | constraints | publication claims stay local until release | methods | `docs/manuscript/config.yaml#madlib.lexicon.constraints`[3] |
+| `METHOD_ARTIFACT_1` | artifacts | token-injection flow | methods | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[6] |
+| `METHOD_ARTIFACT_2` | artifacts | quality-gate matrix | methods | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[9] |
+| `METHOD_QUALITY_1` | qualities | claim humility | methods | `docs/manuscript/config.yaml#madlib.lexicon.qualities`[4] |
+| `METHOD_QUALITY_2` | qualities | render readiness | methods | `docs/manuscript/config.yaml#madlib.lexicon.qualities`[3] |
+| `RESULT_MEASURE_1` | measures | provenance coverage | results | `docs/manuscript/config.yaml#madlib.lexicon.measures`[3] |
+| `RESULT_MEASURE_2` | measures | evidence registry cleanliness | results | `docs/manuscript/config.yaml#madlib.lexicon.measures`[6] |
+| `RESULT_MEASURE_3` | measures | category density | results | `docs/manuscript/config.yaml#madlib.lexicon.measures`[2] |
+| `RESULT_ARTIFACT_1` | artifacts | configured-field figures | results | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[10] |
+| `RESULT_ARTIFACT_2` | artifacts | token inventory | results | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[0] |
+| `DISCUSSION_ADJECTIVE` | adjectives | auditable | discussion | `docs/manuscript/config.yaml#madlib.lexicon.adjectives`[0] |
+| `DISCUSSION_AUDIENCE_1` | audiences | pipeline maintainers | discussion | `docs/manuscript/config.yaml#madlib.lexicon.audiences`[2] |
+| `DISCUSSION_AUDIENCE_2` | audiences | research educators | discussion | `docs/manuscript/config.yaml#madlib.lexicon.audiences`[3] |
+| `CONFIG_CONSTRAINT` | constraints | disabled sections retain explicit traceability | configuration | `docs/manuscript/config.yaml#madlib.lexicon.constraints`[2] |
+| `EVALUATION_MEASURE_1` | measures | copied output readiness | evaluation | `docs/manuscript/config.yaml#madlib.lexicon.measures`[7] |
+| `EVALUATION_MEASURE_2` | measures | figure registry completeness | evaluation | `docs/manuscript/config.yaml#madlib.lexicon.measures`[5] |
+| `EVALUATION_MEASURE_3` | measures | category density | evaluation | `docs/manuscript/config.yaml#madlib.lexicon.measures`[2] |
+| `EVALUATION_ARTIFACT_1` | artifacts | manuscript variable map | evaluation | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[3] |
+| `EVALUATION_ARTIFACT_2` | artifacts | provenance trace map | evaluation | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[8] |
+| `REPRODUCIBILITY_ARTIFACT_1` | artifacts | section plan | reproducibility | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[1] |
+| `REPRODUCIBILITY_ARTIFACT_2` | artifacts | manuscript variable map | reproducibility | `docs/manuscript/config.yaml#madlib.lexicon.artifacts`[3] |
+| `LIMITATION_FAILURE_1` | failures | domain misuse | limitations | `docs/manuscript/config.yaml#madlib.lexicon.failures`[4] |
+| `LIMITATION_FAILURE_2` | failures | overclaimed generated prose | limitations | `docs/manuscript/config.yaml#madlib.lexicon.failures`[1] |
+| `LIMITATION_FAILURE_3` | failures | figure provenance gap | limitations | `docs/manuscript/config.yaml#madlib.lexicon.failures`[3] |
+| `SCOPE_CONSTRAINT` | constraints | all lexicon entries live in config | scope | `docs/manuscript/config.yaml#madlib.lexicon.constraints`[1] |
+| `SCOPE_AUDIENCE` | audiences | pipeline maintainers | scope | `docs/manuscript/config.yaml#madlib.lexicon.audiences`[2] |
+| `AUTHORING_AUDIENCE` | audiences | manuscript reviewers | authoring_contract | `docs/manuscript/config.yaml#madlib.lexicon.audiences`[1] |
+| `AUTHORING_QUALITY` | qualities | render readiness | authoring_contract | `docs/manuscript/config.yaml#madlib.lexicon.qualities`[3] |
 
 ## Provenance Matrix
 
@@ -259,11 +311,19 @@ Visualization is enabled for configured_field_matrix, section_configuration_heat
 | Scope: Related Generators and Responsible Forking | `SCOPE_CONSTRAINT`, `SCOPE_AUDIENCE` | audiences, constraints |
 | Authoring Contract: Human Review and Forking Obligations | `AUTHORING_AUDIENCE`, `AUTHORING_QUALITY` | audiences, qualities |
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-3-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-4-start-->
+```
 
 # Discussion: Accountability Boundaries for Generated Prose
 
@@ -273,11 +333,19 @@ The configured discussion moves are bound the scholarly claim, describe useful a
 
 The pattern scales only when authors preserve the same ownership boundary. Lexicons should be small enough to review, categories should be named for their manuscript function, and section switches should state what has been removed. When richer language is needed, the next layer should add domain-specific validators rather than relaxing provenance.
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-4-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-5-start-->
+```
 
 # Configuration: Schema-Controlled Lexicon, Slots, and Narrative Moves
 
@@ -287,7 +355,7 @@ Configuration owns more than vocabulary. It also owns section titles, narrative 
 
 The tables in this section expose the declared surface that controls rendering. They are useful during review because a title change, slot expansion, or disabled section appears as a small config diff and a regenerated artifact diff rather than as scattered prose edits.
 
-The configured-field inventory separates 125 explicit YAML path(s) from 11 loader-defaulted path(s). That distinction matters for forks: a field that appears in the rendered manuscript may be intentionally authored in `config.yaml`, or it may be a documented default inherited from the template.
+The configured-field inventory separates 126 explicit YAML path(s) from 11 loader-defaulted path(s). That distinction matters for forks: a field that appears in the rendered manuscript may be intentionally authored in `config.yaml`, or it may be a documented default inherited from the template.
 
 ![Configured field origin matrix](../figures/configured_field_matrix.png){#fig:configured-field-matrix}
 
@@ -324,7 +392,7 @@ The configured-field inventory separates 125 explicit YAML path(s) from 11 loade
 - Pipeline phases: `17`
 - Quality probes: `14`
 - Authoring obligations: `8`
-- Explicit configured paths: `125`
+- Explicit configured paths: `126`
 - Defaulted configured paths: `11`
 - Enabled visualization flags: `7`
 - Section-level configured paths: `33`
@@ -338,15 +406,15 @@ The configured-field inventory separates 125 explicit YAML path(s) from 11 loade
 
 | Measure | Count |
 | --- | ---: |
-| Total tracked field paths | 136 |
-| Explicit YAML paths | 125 |
+| Total tracked field paths | 137 |
+| Explicit YAML paths | 126 |
 | Loader-defaulted paths | 11 |
 | Enabled visualization flags | 7 |
 | Section-level paths | 33 |
 | Lexicon-level paths | 10 |
 | Slot-level paths | 66 |
 | Visualization-control paths | 9 |
-| Top-level schema paths | 18 |
+| Top-level schema paths | 19 |
 
 ## Configured Field Inventory
 
@@ -387,6 +455,7 @@ The configured-field inventory separates 125 explicit YAML path(s) from 11 loade
 | `madlib.narrative_moves.scope` | explicit | section | 4 moves |
 | `madlib.pipeline_phases` | explicit | schema | 17 entries |
 | `madlib.quality_probes` | explicit | schema | 14 entries |
+| `madlib.schema_version` | explicit | schema | configured field |
 | `madlib.section_conditions` | explicit | schema | configured field |
 | `madlib.section_conditions.abstract` | explicit | section | enabled |
 | `madlib.section_conditions.authoring_contract` | explicit | section | enabled |
@@ -489,11 +558,19 @@ The configured-field inventory separates 125 explicit YAML path(s) from 11 loade
 | `madlib.visualizations.section_token_allocation` | explicit | visualization | true |
 | `madlib.visualizations.token_injection_flow` | explicit | visualization | true |
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-5-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-6-start-->
+```
 
 # Evaluation: Gate Criteria, QA Probes, and Failure Discovery
 
@@ -510,12 +587,12 @@ The QA probes are Method row completeness, Field-origin visibility, Placeholder 
 ## Evaluation Criteria
 
 | Criterion | Target | Evidence | Gate |
-| --- | --- | --- | --- |
+|-----------|---------------|------------------|------|
 | Placeholder resolution | No unresolved uppercase manuscript placeholders remain in output/manuscript or rendered web output. | tests/test_manuscript_variables.py and rg unresolved-token scan. | `pytest` |
 | Token provenance coverage | Every selected token maps to category, selected value, section, and config pointer. | output/reports/injection_trace.json and output/data/token_inventory.json. | `analysis` |
-| Figure registry integrity | Every referenced figure label is present in ../figures/figure_registry.json. | scripts/pipeline/stage_04_validate.py figure registry check. | `validation` |
+| Figure registry integrity | Every referenced figure label is present in output/figures/figure_registry.json. | scripts/02_validate_outputs.py figure registry check. | `validation` |
 | Evidence registry cleanliness | Generated manuscript numbers and claims pass the project evidence registry. | output/reports/evidence_registry.json. | `validation` |
-| Copied-output readiness | PDF, HTML, slides, figures, data, and reports copy into output/templates/template_madlib. | scripts/pipeline/stage_05_copy.py output statistics. | `copy` |
+| Copied-output readiness | PDF, HTML, slides, figures, data, and reports copy into output/templates/template_madlib. | output/reports/output_statistics.json from the monorepo Stage 05 copy pipeline. | `copy` |
 | Reviewer packet completeness | Hydrated Markdown, rendered PDF, web output, slides, figures, data, reports, validation results, and copy statistics are all present for review. | Stage 04 validation report and Stage 05 output_statistics.json. | `copy` |
 | Method-invariant traceability | Token choices can be explained only by seed, slot, category, ordinal, and ordered category inventory. | tests/test_tokens.py and generated Methods digest prose. | `pytest` |
 
@@ -523,26 +600,34 @@ The QA probes are Method row completeness, Field-origin visibility, Placeholder 
 
 | Probe | Question | Passing signal | Artifact |
 | --- | --- | --- | --- |
-| Method row completeness | Does the protocol table cover schema intake, token planning, composition, figures, validation, copy, and review handoff? | method_protocol includes rows for every major pipeline responsibility. | `manuscript/config.yaml and output/data/section_plan.json` |
+| Method row completeness | Does the protocol table cover schema intake, token planning, composition, figures, validation, copy, and review handoff? | method_protocol includes rows for every major pipeline responsibility. | `docs/manuscript/config.yaml and output/data/section_plan.json` |
 | Field-origin visibility | Can a reviewer tell which visible fields were authored and which were defaulted? | Configured-field inventory and summary tables report explicit and defaulted paths. | `output/data/configured_field_inventory.json` |
 | Placeholder survival | Did any source token survive hydration? | No uppercase placeholders are found in generated manuscript or web files. | `output/manuscript and output/web` |
 | Provenance completeness | Can every selected token be traced to a category, section, value, and config key? | The injection trace and token inventory contain one row for each generated token. | `output/reports/injection_trace.json` |
 | Section-switch observability | Does a disabled section resolve to a visible explanation? | Disabled section bodies cite their controlling section condition. | `output/data/section_plan.json` |
-| Figure registry coverage | Does every manuscript figure reference have a generated registry entry? | Figure registry validation passes. | `../figures/figure_registry.json` |
+| Figure registry coverage | Does every manuscript figure reference have a generated registry entry? | Figure registry validation passes. | `output/figures/figure_registry.json` |
 | Method-figure alignment | Do method figures describe generated data rather than decorative or unsupported claims? | Figure registry captions, nonblank PNG tests, and manual visual QA align with artifact data. | `output/figures` |
 | Evidence cleanliness | Do generated claims stay within local evidence boundaries? | Evidence registry validation passes without unsupported claims. | `output/reports/evidence_registry.json` |
 | Fork readiness | Does the authoring contract tell downstream forks what to extend before adding domain claims? | Authoring obligations cite config diffs, claim ledger updates, validators, and full reruns. | `output/manuscript/10_authoring_contract.md` |
 | Copied-output parity | Did copied deliverables preserve the validated project output surface? | Copy-stage statistics include PDF, HTML, slides, figures, data, and reports. | `output/templates/template_madlib` |
-| Digest invariant review | Are the allowed token-selection inputs documented and protected by tests? | Methods prose names the digest inputs and token tests prove seed/category sensitivity. | `src/tokens.py and output/manuscript/02_methodology.md` |
+| Digest invariant review | Are the allowed token-selection inputs documented and protected by tests? | Methods prose names the digest inputs and token tests prove seed/category sensitivity. | `src/template_madlib/tokens.py and output/manuscript/02_methodology.md` |
 | Claim-ledger alignment | Do method and documentation claims point to config, source, generated artifacts, or explicit non-claim boundaries? | Claim-ledger rows cover expanded method protocol and fork-validator boundaries. | `data/claim_ledger.yaml` |
 | Review packet completeness | Can a reviewer inspect every output surface needed to audit the method? | Copied outputs include manuscript, web, slides, figures, data, reports, validation, and copy statistics. | `output/templates/template_madlib and output/reports/output_statistics.json` |
-| Fork migration sufficiency | Does the documentation tell forks which surfaces to change before adding domain claims? | README, STANDALONE, manuscript README, and Authoring Contract list config, source, test, validator, and claim-ledger obligations. | `README.md, STANDALONE.md, manuscript/README.md, and output/manuscript/10_authoring_contract.md` |
+| Fork migration sufficiency | Does the documentation tell forks which surfaces to change before adding domain claims? | README, STANDALONE, manuscript README, and Authoring Contract list config, source, test, validator, and claim-ledger obligations. | `README.md, STANDALONE.md, docs/manuscript/README.md, and output/manuscript/10_authoring_contract.md` |
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-6-end-->
+```
 
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-7-start-->
+```
 
 # Reproducibility: Seeded Regeneration and Artifact Trace
 
@@ -552,18 +637,26 @@ The protocol emits MadlibConfig, review scenario, explicit/default path inventor
 
 The copied root output is therefore a consequence of local source and config. Generated files remain disposable; the durable contract is the ability to regenerate them from the tracked project tree and to observe the same validation gates passing.
 
-- Config hash: `f40365faffaeb743`
-- Generated: `not-recorded (set SOURCE_DATE_EPOCH)` (derived from `SOURCE_DATE_EPOCH`; an
+- Config hash: `982c6c7ac3ba0bb7`
+- Generated: `2026-12-24T04:27:06Z` (derived from `SOURCE_DATE_EPOCH`; an
   explicit `not-recorded` marker is emitted when the reproducible timestamp is
   not supplied)
-- Python: `3.12.13`
+- Python: `3.14.10`
 - Platform: `Darwin arm64`
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-7-end-->
+```
 
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-8-start-->
+```
 
 # Limitations: Non-Claims, Misuse Modes, and Human Review
 
@@ -577,7 +670,7 @@ The author remains responsible for theory, citations, reader expectations, and d
 
 | Failure mode | Risk | Detection | Mitigation |
 | --- | --- | --- | --- |
-| Unresolved placeholder | A source Markdown token is added without a generated variable. | Project test scans output/manuscript and rendered web output for uppercase placeholders. | Add variable generation, tests, and rerun z_generate_manuscript_variables.py before render. |
+| Unresolved placeholder | A source Markdown token is added without a generated variable. | Project test scans output/manuscript and rendered web output for uppercase placeholders. | Add variable generation, tests, and rerun `z_generate_manuscript_variables.py` before render. |
 | Overclaimed generated prose | Generated text implies a standalone DOI, empirical validation, or external release that does not exist. | Claim ledger review, publication metadata review, and evidence registry validation. | Keep publication fields blank and use local-only claim boundaries until evidence exists. |
 | Config-source drift | Documentation names a schema feature that source code no longer parses. | Config tests instantiate the schema and docs point to generated tables. | Update config loader, docs, and tests together. |
 | Figure provenance gap | A figure is referenced in manuscript output without a registry entry. | Stage 04 figure registry validation. | Emit figure_registry.json from src.analysis before rendering. |
@@ -586,16 +679,24 @@ The author remains responsible for theory, citations, reader expectations, and d
 | Field-origin opacity | A rendered field appears configured even though it came from a loader default. | configured_field_inventory.json and configured-field summary figures. | Expose explicit/default counts in the manuscript and review optional defaults before release. |
 | Visual-method mismatch | A figure implies a method claim that is not backed by generated data or registry metadata. | Figure registry validation, nonblank figure tests, and manual visual QA. | Generate figures only from config, TokenPlan, and inventory data, then rerun validation. |
 | Fork without validators | A downstream project changes vocabulary or claims but keeps only the exemplar's generic gates. | Authoring contract review and claim ledger review. | Add domain validators, domain evidence artifacts, and claim-ledger entries before asserting domain findings. |
-| Digest invariant drift | A future edit lets renderer state, file order, or ambient prose influence token selection. | Seed-stability, category-sensitivity, and method-invariant tests. | Keep token selection isolated in src/tokens.py and document allowed digest inputs in Methods. |
+| Digest invariant drift | A future edit lets renderer state, file order, or ambient prose influence token selection. | Seed-stability, category-sensitivity, and method-invariant tests. | Keep token selection isolated in src/template_madlib/tokens.py and document allowed digest inputs in Methods. |
 | Claim ledger omission | A generated claim appears in prose or documentation without a matching local evidence row or non-claim boundary. | Claim ledger review, evidence registry validation, and documentation review. | Add claim-ledger rows or remove the unsupported claim before rendering copied outputs. |
 | Review packet incompleteness | A reviewer receives PDF or HTML without the data, reports, figures, validation output, or copy statistics needed to inspect the method. | Stage 05 output statistics and copied-output validation. | Regenerate Stages 02-05 and include the full copied output surface in review. |
 | Fork migration ambiguity | A fork leaves authors unsure which exemplar surfaces must change for a domain-specific manuscript. | README, STANDALONE notes, manuscript README, and Authoring Contract review. | Document required config, source, test, claim-ledger, validator, and pipeline changes before making domain claims. |
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-8-end-->
+```
 
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-9-start-->
+```
 
 # Scope: Related Generators and Responsible Forking
 
@@ -605,11 +706,19 @@ The configured scope moves are distinguish generation from truth, limit publicat
 
 Publication metadata remains bounded. The local `CITATION.cff`, `.zenodo.json`, and `codemeta.json` record the declared repository and deposited identifiers when present, but those metadata do not turn the generated manuscript into empirical validation or reader-quality evidence.
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-9-end-->
+```
+
 
 
 ---
 
 
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-10-start-->
+```
 
 # Authoring Contract: Human Review and Forking Obligations
 
@@ -624,13 +733,17 @@ The quality standard is claim humility. A fork that only changes words has not p
 | Obligation | Required action | Review surface |
 | --- | --- | --- |
 | Review generated claims | Inspect hydrated manuscript bodies before copied outputs are treated as reader-ready. | `output/manuscript and output/web` |
-| Review config diffs | Treat lexicon, slot, title, move, and section-switch edits as source-data changes. | `manuscript/config.yaml` |
+| Review config diffs | Treat lexicon, slot, title, move, and section-switch edits as source-data changes. | `docs/manuscript/config.yaml` |
 | Extend claim evidence | Update the claim ledger when generated prose adds a new claim boundary. | `data/claim_ledger.yaml` |
 | Add domain validators | Add tests and validation artifacts before using the template for domain-specific claims. | `tests and output/reports` |
 | Rerun the full project path | Regenerate analysis artifacts, render outputs, validate outputs, and copy deliverables. | `pipeline command logs` |
-| Review method invariants | Confirm changed tokens are explained only by seed, slot, category, ordinal, or category inventory changes. | `src/tokens.py, token_inventory.json, and output/manuscript/02_methodology.md` |
+| Review method invariants | Confirm changed tokens are explained only by seed, slot, category, ordinal, or category inventory changes. | `src/template_madlib/tokens.py, token_inventory.json, and output/manuscript/02_methodology.md` |
 | Assemble reviewer packet | Provide hydrated manuscript, rendered outputs, figures, data, reports, validation report, and output statistics together. | `output/templates/template_madlib` |
 | Write fork migration notes | Document config, source, test, validator, and claim-ledger changes required by a domain fork. | `README.md, STANDALONE.md, and data/claim_ledger.yaml` |
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-10-end-->
+```
 
 
 
@@ -638,4 +751,14 @@ The quality standard is claim humility. A fork that only changes words has not p
 
 
 
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-11-start-->
+```
+
 # References
+
+See `docs/manuscript/references.bib` for the canonical software reference record [@templateMadlib2026].
+
+```{=html}
+<!--template-web-source-c7cd0bc6e36e81f0cf0967e371c4d17d5e588c697d20fd7daa51dfa2268a11dd-11-end-->
+```

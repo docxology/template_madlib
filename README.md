@@ -156,8 +156,9 @@ the truth of the substituted content itself.
 
 [`template_gold_refinement`](https://github.com/docxology/template_gold_refinement) is a worked
 **domain-specialization** of this exemplar. It reuses the same deterministic
-token-injection composition core (`src/composition.py`, `src/config.py`,
-`src/manuscript_variables.py`, and a near-identical `docs/manuscript/config.yaml`
+token-injection composition core (`src/template_madlib/composition.py`,
+`src/template_madlib/config.py`, and `src/template_madlib/manuscript_variables.py`,
+and a near-identical `docs/manuscript/config.yaml`
 schema) and adds a metallurgy domain skin (`src/assay.py`, `src/purity.py`,
 `src/refinery.py`, `src/domain_adapter.py`) that maps the abstract composition
 pipeline onto a concrete refinement sequence: ore → smelting → assaying →
@@ -169,8 +170,9 @@ claim ledger.
 
 - Forward backlog: [`TODO.md`](TODO.md).
 - Copy-and-customize config: [`docs/manuscript/config.yaml.example`](docs/manuscript/config.yaml.example).
-- Project validation: `uv run pytest projects/templates/template_madlib/tests/ --cov=projects/templates/template_madlib/src --cov-fail-under=90`.
-- Repo drift validation: `uv run python scripts/audit/check_template_drift.py --strict`.
+- Project validation: `uv run pytest tests/ --cov=src/template_madlib --cov-fail-under=90`.
+- Generated-output validation: `uv run python scripts/02_validate_outputs.py`.
+- Repo drift validation (monorepo only): `uv run python scripts/audit/check_template_drift.py --strict` from a [`docxology/template`](https://github.com/docxology/template) checkout.
 
 Output Markdown, PDF, HTML, slides, figures, reports, and copied deliverables are disposable. Regenerate them through Stages 02-05 after source edits; do not hand-edit `output/` artifacts to make a method or documentation claim pass review.
 
@@ -196,20 +198,20 @@ Navigation links to in-tree documents (keeps them discoverable):
 
 ## Standalone project commands
 
-From an independent project root, prepare Python 3.14/3.15 with the genuine SDK
-wheel matching `pyproject.toml` and this project's `dev` extra. The local
-`tool.uv.sources` ancestor is for monorepo development, not standalone SDK
-selection; an intended version is not a PyPI publication receipt.
-Reuse the [shared preparation boundary](https://github.com/docxology/template/blob/main/projects/README.md#run-surface).
+From an independent project root, resolve the genuine SDK wheel pinned in
+`pyproject.toml` together with this project's `dev` extra. Reuse the
+[shared preparation boundary](https://github.com/docxology/template/blob/main/projects/README.md#run-surface).
 Initial dependency preparation needs package access or a prepared cache.
 
 ```bash
-: "${TEMPLATE_SDK_WHEEL:?Set the absolute path to the genuine matching SDK wheel}"
-uv venv --python 3.14 .venv
-uv pip install --python .venv/bin/python "$TEMPLATE_SDK_WHEEL" ".[dev]"
-.venv/bin/python scripts/z_generate_manuscript_variables.py
-.venv/bin/python scripts/02_validate_outputs.py
+uv sync --extra dev
+uv run python scripts/z_generate_manuscript_variables.py
+uv run python scripts/02_validate_outputs.py
 ```
+
+`uv sync` fetches the release-pinned SDK wheel recorded in `pyproject.toml` and
+`uv.lock`; no monorepo checkout is required. To use a local SDK wheel instead,
+set `UV_FIND_LINKS` to a directory containing the matching wheel before syncing.
 
 The hydration entrypoint already generates the configured artifacts, then writes
 `output/data/manuscript_variables.json` and hydrated `output/manuscript/`.
