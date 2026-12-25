@@ -113,7 +113,7 @@ def _write_minimal_outputs(root: Path) -> None:
         "Contract prose. " + ", ".join(obligation.name for obligation in config.authoring_obligations) + "\n",
         encoding="utf-8",
     )
-    (manuscript / "03_results.md").write_text("![density](../output/figures/token_density.png)\n", encoding="utf-8")
+    (manuscript / "03_results.md").write_text("![density](../figures/token_density.png)\n", encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -126,6 +126,7 @@ def test_validator_passes_on_committed_outputs() -> None:
     result = validate_generated_outputs(PROJECT_ROOT)
     assert result.passed, [issue.message for issue in result.issues]
     assert len(result.issues) == 0
+    assert result.measured["figure_references"] > 0
 
 
 def test_validator_passes_on_minimal_fixture(tmp_path: Path) -> None:
@@ -353,9 +354,11 @@ def test_registry_missing_or_blank_alt_text_reported(tmp_path: Path) -> None:
 def test_figure_ref_unregistered_reported(tmp_path: Path) -> None:
     _write_minimal_outputs(tmp_path)
     (tmp_path / "output" / "manuscript" / "03_results.md").write_text(
-        "![ghost](../output/figures/ghost.png)\n", encoding="utf-8"
+        "![ghost](../figures/ghost.png)\n", encoding="utf-8"
     )
-    assert "figure-ref-unregistered" in _codes(validate_generated_outputs(tmp_path))
+    result = validate_generated_outputs(tmp_path)
+    assert "figure-ref-unregistered" in _codes(result)
+    assert result.measured["figure_references"] == 1
 
 
 def test_undeclared_figure_reported(tmp_path: Path) -> None:

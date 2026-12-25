@@ -81,7 +81,7 @@ TOKEN_ROW_REQUIRED_KEYS: tuple[str, ...] = (
 )
 TOKEN_SOURCE_KEY_SUFFIX = "#madlib.lexicon."
 PLACEHOLDER_PATTERN = re.compile(r"\{\{[A-Z0-9_]+\}\}")
-FIGURE_REF_PATTERN = re.compile(r"\]\((\.\./output/figures/([^)#]+))\)")
+FIGURE_REF_PATTERN = re.compile(r"\]\((?:\.\./)?(?:output/)?figures/([^)#]+)\)")
 
 
 @dataclass(frozen=True)
@@ -319,7 +319,7 @@ def _validate_figure_registry(result: OutputValidationResult, figures_dir: Path,
     if manuscript_dir.is_dir():
         refs: set[str] = set()
         for path in manuscript_dir.glob("*.md"):
-            refs.update(filename for _, filename in FIGURE_REF_PATTERN.findall(path.read_text(encoding="utf-8")))
+            refs.update(FIGURE_REF_PATTERN.findall(path.read_text(encoding="utf-8")))
         unregistered = sorted(refs - filenames)
         if unregistered:
             _issue(
