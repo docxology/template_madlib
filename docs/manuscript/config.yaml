@@ -720,3 +720,6 @@ madlib:
     - name: authoring_quality
       category: qualities
       section: authoring_contract
+files:
+  - 02_methods.md
+  - 99_references.md

@@ -243,3 +243,8 @@ Default CI builds this template's wheel and runs focused behavioral tests. Furth
 hardening can add large token/configuration combinations and rendered output consistency. The complete suites and native/provider acceptance remain opt-in;
 see [functional CI and hardening](https://github.com/docxology/template/blob/main/docs/development/ci.md) for commands
 and the evidence each lane establishes.
+
+## Repository standard
+
+- License: see [LICENSE](LICENSE).
+- Citation: see [CITATION.cff](CITATION.cff).
