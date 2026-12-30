@@ -6,6 +6,14 @@ All notable changes to `template_madlib` are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Add a minimal public Sidecar manifest and an empty integrity lock.
+
+### Fixed
+
+- Link the Madlib skill to the public exemplar roster from standalone checkouts.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
