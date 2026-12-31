@@ -12,6 +12,7 @@ from .config_models import (
     MADLIB_CONFIG_SCHEMA_VERSION,
     MADLIB_SCHEMA_FIELDS,
     REQUIRED_LEXICON_CATEGORIES,
+    RESERVED_VARIABLES,
     SECTION_KEYS,
     VISUALIZATION_FIELDS,
     AuthoringObligation,
@@ -178,7 +179,36 @@ def _load_slots(value: Any) -> tuple[SlotSpec, ...]:
         if section not in SECTION_KEYS:
             raise MadlibConfigError(f"madlib.slots[{index}].section is unknown: {section}")
         slots.append(SlotSpec(name=name, category=category, section=section, count=count))
+    _validate_slot_variables(slots)
     return tuple(slots)
+
+
+def _validate_slot_variables(slots: list[SlotSpec]) -> None:
+    # Distinct bases cannot produce the same numbered key. Check only literal
+    # keys against numbered slots so validation stays bounded by the input size.
+    numbered = {slot.name.upper(): i for i, slot in enumerate(slots) if slot.count > 1}
+    literals = {slot.variable_name(1): i for i, slot in enumerate(slots) if slot.count == 1}
+    for key, index in literals.items():
+        if key in RESERVED_VARIABLES:
+            raise MadlibConfigError(f"madlib.slots[{index}].name generates reserved variable {key!r}")
+
+    for key in (*literals, *sorted(RESERVED_VARIABLES)):
+        base, _, suffix = key.rpartition("_")
+        if base not in numbered or not suffix.isdecimal():
+            continue
+        index = numbered[base]
+        slot = slots[index]
+        if len(suffix) > len(str(slot.count)):
+            continue
+        ordinal = int(suffix)
+        if 1 <= ordinal <= slot.count and slot.variable_name(ordinal) == key:
+            if key in RESERVED_VARIABLES:
+                raise MadlibConfigError(f"madlib.slots[{index}].name generates reserved variable {key!r}")
+            first, second = sorted((index, literals[key]))
+            raise MadlibConfigError(
+                f"madlib.slots[{second}].name generates duplicate variable {key!r} "
+                f"already produced by slot {slots[first].name!r}"
+            )
 
 
 def _load_section_conditions(value: Any) -> dict[str, bool]:

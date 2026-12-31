@@ -13,6 +13,10 @@ All notable changes to `template_madlib` are documented here. The format follows
 ### Fixed
 
 - Link the Madlib skill to the public exemplar roster from standalone checkouts.
+- Reject slot expansions that duplicate another token or overwrite a built-in
+  manuscript variable before composing the manuscript.
+- Align CodeMeta and Zenodo metadata with the package version and check both
+  files in the version regression test.
 
 ## [0.2.0] - 2026-12-26
 

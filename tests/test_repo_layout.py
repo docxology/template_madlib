@@ -1,11 +1,25 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
+import yaml
+
+from template_madlib import __version__
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_catalog_versions_match_the_package() -> None:
+    version = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    assert __version__ == version
+    assert yaml.safe_load((PROJECT_ROOT / "CITATION.cff").read_text(encoding="utf-8"))["version"] == version
+    for filename in ("codemeta.json", ".zenodo.json"):
+        assert json.loads((PROJECT_ROOT / filename).read_text(encoding="utf-8"))["version"] == version, filename
 
 
 def test_only_canonical_engine_modules_in_src() -> None:
