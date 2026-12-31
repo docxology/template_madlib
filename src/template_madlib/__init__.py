@@ -1,4 +1,4 @@
-__version__ = "0.2.0"
+__version__ = "2026.12.30"
 
 from .config import (
     AuthoringObligation,

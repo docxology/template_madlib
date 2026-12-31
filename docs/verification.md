@@ -11,7 +11,7 @@ python -m pytest -q
 | Tests | `python -m pytest -q` |
 | Manuscript sources | files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `0.2.0` is consistent across metadata files |
+| Versioning | `tests/test_repo_layout.py` checks the development CalVer and the [published records](guides/versioning-and-releases.md) separately |
 
 ## Expected results
 
