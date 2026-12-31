@@ -11,7 +11,9 @@ from pathlib import Path
 import pytest
 
 from template_madlib.config import load_madlib_config
+from template_madlib.config_models import RESERVED_VARIABLES
 from template_madlib.manuscript_variables import _build_timestamp, generate_variables, save_variables
+from template_madlib.tokens import generate_token_plan
 
 DOC_ONLY = frozenset({"AGENTS.md", "README.md", "SYNTAX.md"})
 TOKEN_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
@@ -60,6 +62,16 @@ def test_generate_variables_contains_sections_tables_and_provenance_tokens() -> 
     assert int(variables["CONFIGURED_FIELD_SECTION_LEVEL_COUNT"]) > 0
     assert int(variables["CONFIGURED_FIELD_LEXICON_LEVEL_COUNT"]) > 0
     assert int(variables["CONFIGURED_FIELD_SLOT_LEVEL_COUNT"]) > 0
+
+
+def test_reserved_keys_match_every_non_slot_variable() -> None:
+    plan = generate_token_plan(load_madlib_config(PROJECT_ROOT))
+    keys = {choice.variable_name for choice in plan.choices}
+    variables = generate_variables(PROJECT_ROOT)
+
+    assert len(keys) == len(plan.choices)
+    assert keys.isdisjoint(RESERVED_VARIABLES)
+    assert set(variables) == RESERVED_VARIABLES | keys
 
 
 def test_all_manuscript_tokens_are_generated() -> None:

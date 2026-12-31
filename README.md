@@ -93,6 +93,11 @@ infrastructure, pipeline stages, or cross-template validation.
 
 Treat `madlib.method_protocol` as the source of the generated Methods section, not as decorative metadata. A fork that changes the generation method should update the protocol rows, `pipeline_phases`, `quality_probes`, `failure_modes`, `audit_rules`, `contribution_claims`, and the project claim ledger in the same change. Each method row should name the action, the evidence artifact, and the output it creates; each pipeline phase should name its input, transformation, output, and guard.
 
+Slot names must be unique ignoring case. Each generated key must also be
+unique across all slots, section bodies, titles, tables, figure groups and
+metadata. For example, a slot named `item` with `count: 2` emits `ITEM_1` and
+`ITEM_2`, so a separate single slot named `item_1` would conflict.
+
 The exemplar's digest method is deterministic by construction: the seed, slot name, category, ordinal, and ordered category inventory are hashed before selecting a token. The configured-field inventory then separates explicit YAML paths from loader defaults, and the slot-to-section allocation records where each token enters the manuscript. Methods prose, evidence tables, cover image, pipeline figures, registry rows, and validation gates all point back to those same source-owned facts.
 
 The method now treats review operations as first-class outputs. A reviewer packet is not just the combined PDF or HTML page; it includes hydrated Markdown, web output, slides, figures, JSON data, reports, validation results, and copy statistics. In path terms, the handoff includes `output/manuscript`, `output/pdf`, `output/web`, `output/slides`, `output/figures`, `output/data`, `output/reports`, and `output/reports/output_statistics.json`. Token-selection invariants are also explicit: only seed, slot name, category, ordinal, and ordered category inventory should change token choices. Renderer state, file-copy order, and hand-edited output are outside the token-selection method.
