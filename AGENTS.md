@@ -14,9 +14,14 @@
 
 ## Edit Rules
 
+- Keep secrets out of commits, logs and examples. Never force-push shared
+  branches or move release tags.
+- Preserve the generated `STANDALONE.md` and both export inventories. Use
+  `docs/manuscript/config.yaml` for the current development target.
+
 - Declare the exact integer `madlib.schema_version: 2`. Missing, retired, string,
   boolean and fractional versions fail; the root `madlib` namespace is current.
-- Add vocabulary in `manuscript/config.yaml` under `madlib.lexicon`.
+- Add vocabulary in `docs/manuscript/config.yaml` under `madlib.lexicon`.
 - Add new manuscript shape controls under `section_titles`, `narrative_moves`, `method_protocol`, `design_principles`, `pipeline_phases`, `evaluation_criteria`, `quality_probes`, `failure_modes`, `authoring_obligations`, `visualizations`, `audit_rules`, or `contribution_claims`.
 - Keep method changes config-owned. A generated Methods claim needs a `method_protocol` row, a `pipeline_phases` row when it is operational, a QA probe or failure mode when it can fail, and claim-ledger evidence when it supports a claim.
 - Review-packet, token-invariant, claim-ledger, and fork-migration language belongs in config plus `src/template_madlib/composition_*.py` / `src/template_madlib/figure_specs.py`; do not hide those obligations in generated output or freeform docs only.
